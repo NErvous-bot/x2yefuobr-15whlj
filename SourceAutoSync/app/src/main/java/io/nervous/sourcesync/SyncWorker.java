@@ -122,6 +122,7 @@ public class SyncWorker extends Worker {
 
     private static final int BATCH = 80;
 
+    // 2026-11-29 重建标记：本行无功能作用，仅用于触发 build-sync 重新构建 APK
     // ── 批量删除安全阈值（v3.27，2026-11-29）────────────────────────────
     // 防止仓库侧数据异常时把用户手机上的书源大批清空。
     // 判定条件：删除量 > DELETE_MAX_ABS 且 > 旧清单的 DELETE_MAX_RATIO。
