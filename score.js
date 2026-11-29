@@ -398,9 +398,35 @@ try {
     }
 
     // 评分明细留档
-    const flat = Object.values(layers).flat();
+    //
+    // ⚠ 2026-11-29 修：这里原先把 layers 逐字段硬编码，
+    // 导致新增的 js-dependent 层没被写进报告 → 各层求和 346 ≠ total 680，
+    // verify-product.js 的「scores 条目数与 legado.json 一致」断言因此失败，
+    // update.yml 从 #85 起连续 6 次阻断在第 12 步，15 天没有发布成品。
+    //
+    // 现在改为直接序列化整个 layers 对象：今后再加分层也不会漏。
+    // 顺序固定为固定键 + 其余键，保证报告 diff 稳定。
+    const LAYER_ORDER = ['core', 'stable', 'backup', 'watch', 'js-dependent', 'untestable', 'dead'];
+    const orderedLayers = {};
+    for (const k of LAYER_ORDER) {
+        if (Array.isArray(layers[k])) orderedLayers[k] = layers[k];
+    }
+    for (const k of Object.keys(layers)) {
+        if (!(k in orderedLayers) && Array.isArray(layers[k])) orderedLayers[k] = layers[k];
+    }
+    const flat = Object.values(orderedLayers).flat();
     fs.mkdirSync('reports', { recursive: true });
-    fs.writeFileSync('reports/source_scores.json', JSON.stringify({ generatedAt: Date.now(), layers: { core: layers.core, stable: layers.stable, backup: layers.backup, watch: layers.watch, untestable: layers.untestable, dead: layers.dead }, total: flat.length }, null, 1));
+    fs.writeFileSync('reports/source_scores.json', JSON.stringify({ generatedAt: Date.now(), layers: orderedLayers, total: flat.length }, null, 1));
+
+    // 自检：各层之和必须等于 total，否则立刻失败（不等 verify-product 才发现）
+    {
+        let sum = 0;
+        for (const v of Object.values(orderedLayers)) sum += v.length;
+        if (sum !== flat.length) {
+            console.error('× score.js 内部错误: 各层之和 ' + sum + ' ≠ 总数 ' + flat.length);
+            process.exit(1);
+        }
+    }
 
     // 中文摘要表
     const L = [];

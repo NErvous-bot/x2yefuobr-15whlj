@@ -534,6 +534,70 @@ else bad('export-health-json.js', '缺失');
   }
 }
 
+// ============================================================
+// ⑰ score.js 分层报告必须自洽（各层求和 = total）
+// ------------------------------------------------------------
+// 2026-11-29 事故复盘：上一轮给 score.js 加了 js-dependent 层，
+// 但写 source_scores.json 的那行是**逐字段硬编码**的：
+//   layers: { core, stable, backup, watch, untestable, dead }
+// 于是新层 334 个源没被写进报告 → 各层求和 346 ≠ total 680
+// → verify-product.js 的「scores 与 legado 数量一致」断言失败
+// → update.yml 第 12 步阻断，后续签名/commit 全跳过
+// → 连续 6 次失败（#85~#90），15 天没有发布成品，手机端书源停在 11-10。
+//
+// 这类 bug 的可怕之处：score.js 自己 exit 0（它只写不校验），
+// CI 第 11 步显示 ✓，直到第 12 步才炸，而报错信息指向前一步的文件。
+// 所以这里锁死两条：写报告必须序列化整个 layers；并带求和自检。
+{
+  const src = fs.existsSync('score.js') ? fs.readFileSync('score.js', 'utf8') : '';
+
+  // 1) 不得再把 layers 逐字段硬编码
+  if (/layers:\s*\{\s*core:\s*layers\.core/.test(src))
+    bad('score.js 硬编码 layers', '新增分层时会漏写进报告，导致各层求和 ≠ total');
+  else
+    ok('score.js 不再硬编码 layers（新层自动进报告）');
+
+  // 2) 必须序列化整个 layers 对象
+  if (/layers:\s*orderedLayers/.test(src) || /Object\.values\(layers\)\.flat\(\)/.test(src))
+    ok('score.js 序列化完整 layers 对象');
+  else
+    bad('score.js layers 来源不明', '应统一从 layers 对象序列化');
+
+  // 3) 必须有求和自检
+  if (/各层之和/.test(src))
+    ok('score.js 自带「各层之和 = 总数」自检（就地失败，不等下一步）');
+  else
+    bad('缺求和自检', '分层漏写只能在 verify-product 才暴露，排查成本高');
+
+  // 4) 现有报告若存在，实测一次自洽
+  //
+  // 注意：仓库里的报告可能是「上一轮留下的旧报告」（比如 CI 阻断期间的残留），
+  // 它和当前 legado.json 本来就可能对不上。这里只在报告**已被本轮 score.js 重写**
+  // （含 js-dependent 层）时才做严格要求，否则仅提示、不算失败。
+  // 判定「是否本轮重写」：新格式必然包含 js-dependent 这个键。
+  if (fs.existsSync('reports/source_scores.json') && fs.existsSync('legado.json')) {
+    try {
+      const s = JSON.parse(fs.readFileSync('reports/source_scores.json', 'utf8'));
+      const L = JSON.parse(fs.readFileSync('legado.json', 'utf8'));
+      const isNewFormat = !!(s.layers && Object.prototype.hasOwnProperty.call(s.layers, 'js-dependent'));
+
+      let sum = 0;
+      for (const v of Object.values(s.layers || {})) if (Array.isArray(v)) sum += v.length;
+
+      if (!isNewFormat) {
+        ok('source_scores.json 为旧格式（无 js-dependent），跳过自洽校验；重跑 score.js 后生效');
+      } else if (sum !== (s.total || 0)) {
+        bad('报告各层之和 ≠ total', sum + ' vs ' + s.total);
+      } else if (typeof s.total === 'number' && s.total !== L.length) {
+        bad('报告 total 与成品不符', s.total + ' vs ' + L.length);
+      } else {
+        ok('source_scores.json 分层自洽（各层和 = total = ' + L.length + '）');
+      }
+    } catch (e) {
+      bad('报告解析', e.message);
+    }
+  }
+}
 console.log(`\n===== 汇总: ${pass + fail} 项 =====`);
 console.log('✅ 通过: ' + pass);
 console.log('❌ 失败: ' + fail);
