@@ -23,6 +23,12 @@
 // 历史记录复用 health.json 的 recent 数组（最近5次有结论实测），不另建文件避免状态漂移
 const fs = require('fs');
 const { norm } = require('./src/source-id');
+const {
+    writeAndVerify,
+    assertSumMatches,
+    assertSameMultiset,
+    assertFreshJsonTimestamp,
+} = require('./src/artifact-guard');
 
 // ── JS 依赖源（2026-11-10 新增）────────────────────────────────────────────
 // CI 的求值 job 没有执行书源 JS 的权限（安全隔离，见 js-eval.yml），
@@ -402,7 +408,7 @@ try {
     // ⚠ 2026-11-29 修：这里原先把 layers 逐字段硬编码，
     // 导致新增的 js-dependent 层没被写进报告 → 各层求和 346 ≠ total 680，
     // verify-product.js 的「scores 条目数与 legado.json 一致」断言因此失败，
-    // update.yml 从 #85 起连续 6 次阻断在第 12 步，15 天没有发布成品。
+    // update.yml 从 #85 起连续 6 次阻断在第 12 步，19 天没有发布成品。
     //
     // 现在改为直接序列化整个 layers 对象：今后再加分层也不会漏。
     // 顺序固定为固定键 + 其余键，保证报告 diff 稳定。
@@ -415,17 +421,49 @@ try {
         if (!(k in orderedLayers) && Array.isArray(layers[k])) orderedLayers[k] = layers[k];
     }
     const flat = Object.values(orderedLayers).flat();
-    fs.mkdirSync('reports', { recursive: true });
-    fs.writeFileSync('reports/source_scores.json', JSON.stringify({ generatedAt: Date.now(), layers: orderedLayers, total: flat.length }, null, 1));
+    const scoresReport = { generatedAt: Date.now(), layers: orderedLayers, total: flat.length };
+    const scoresStartedAt = Date.now();
 
-    // 自检：各层之和必须等于 total，否则立刻失败（不等 verify-product 才发现）
-    {
-        let sum = 0;
-        for (const v of Object.values(orderedLayers)) sum += v.length;
-        if (sum !== flat.length) {
-            console.error('× score.js 内部错误: 各层之和 ' + sum + ' ≠ 总数 ' + flat.length);
-            process.exit(1);
-        }
+    // ── 三重自检（写完立刻读回来验，不等下游发现）───────────────
+    //  1) 各层之和 = total          —— 抓「新增分类漏写汇总」
+    //  2) 报告里的源 = legado 里的源 —— 抓「报告与成品脱节」
+    //  3) 时间戳是本轮的            —— 抓「写了但实际没生效/被旧文件覆盖」
+    // 任一条不过就地 exit 1，报错信息直接指出是哪条恒等式破了。
+    try {
+        writeAndVerify(
+            'reports/source_scores.json',
+            JSON.stringify(scoresReport, null, 1),
+            (parsed) => {
+                if (!parsed || typeof parsed !== 'object') {
+                    throw new Error('解析结果不是对象');
+                }
+                // 1) 分层求和
+                const counts = {};
+                for (const [k, v] of Object.entries(parsed.layers || {})) {
+                    if (!Array.isArray(v)) throw new Error('分层「' + k + '」不是数组');
+                    counts[k] = v.length;
+                }
+                assertSumMatches(counts, parsed.total, 'score.js 分层求和');
+
+                // 2) 与 legado.json 双向比对（按 bookSourceUrl 多重集）
+                const urls = Object.values(parsed.layers).flat().map((x) => x && x.url);
+                if (urls.some((u) => !u)) {
+                    throw new Error('分层里有条目缺少 url 字段，无法与成品比对');
+                }
+                assertSameMultiset(
+                    urls.map(norm),
+                    list.map((s) => norm(s.bookSourceUrl)),
+                    'score.js 报告 vs legado.json'
+                );
+
+                // 3) 时间戳是本轮的
+                assertFreshJsonTimestamp(parsed, scoresStartedAt, 'generatedAt', 5000);
+            }
+        );
+    } catch (e) {
+        console.error('× score.js 产物自检失败 —— 拒绝产出有问题的报告');
+        console.error('  ' + e.message);
+        process.exit(1);
     }
 
     // 中文摘要表

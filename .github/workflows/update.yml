@@ -258,7 +258,7 @@ jobs:
             }));
             console.log('imported rows='+total+'（14 字段完整还原，含 search/toc/recent/flapping）');
           "
-      - name: 源评分分层（健康分→核心/稳定/备用/观察/不可测/确认坏→weight 自动排序）
+      - name: 源评分分层（核心/稳定/备用/观察/JS依赖/不可测/确认坏 → weight 自动排序，写后自检）
         run: node score.js
       # D3 硬断言必须在 fuse 之前：此时校验的是同轮候选成品；fuse BLOCKED 会有意把成品
       # 回滚到基线（新 scores 仅作诊断件），回滚后再比对会把保护动作误判成失败

@@ -60,6 +60,14 @@ jobs:
       - name: 数据契约端到端（导出 → 导入 → 评分）
         run: node tests/data-contract.test.mjs
 
+      # 产物自检工具单元测试（2026-11-29 新增）
+      # 背景：「更新书源」连续 6 次失败、19 天没发布，根因是 score.js 写报告时
+      # 漏了一个分层（各层求和 346 ≠ total 680），而它自己 exit 0。
+      # 本组测试不仅验证 guard 正常路径，更逐条验证「错误输入确实会被拦住」——
+      # 否则 guard 只是个摆设。
+      - name: 产物自检工具（artifact-guard）
+        run: node tests/artifact-guard.test.js
+
       # 契约测试：拉 LegadoTeam/legado 的 ReaderProviderRoutes.kt / BookSource.kt 对一遍。
       # 官方删路由或删字段 → FAIL（我们还在用，会静默失败）；官方新增 → WARN（写进 reports/）。
       # 拉不到官方源码（网络抖动）→ SKIP 且 exit 0，不因外部网络挡住发布。

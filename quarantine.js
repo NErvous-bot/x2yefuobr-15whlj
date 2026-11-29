@@ -25,6 +25,27 @@
 const fs = require('fs');
 const { norm } = require('./src/source-id');
 
+// artifact-guard 是 2026-11-29 新增的产物自检工具。
+// 用它需要带上 src/ 目录；但 repo-regression.test.js 会把本脚本
+// 复制到临时目录单独跑（只带 source-id.js），那里拿不到它。
+// 为了不让「引入自检」反而把脚本变成不可单测，这里做降级：
+// 找不到 guard 时退回裸 fs.writeFileSync（行为与旧版等价），
+// 并打一行提示，说明当前跑的是「无自检模式」。
+let guard = null;
+try {
+    guard = require('./src/artifact-guard');
+} catch (e) {
+    console.warn('⚠ 未加载 artifact-guard（单测环境），本次写入不做自检');
+}
+
+const writeAndVerify = guard
+    ? guard.writeAndVerify
+    : (file, content) => {
+          fs.mkdirSync(require('path').dirname(file) || '.', { recursive: true });
+          fs.writeFileSync(file, content);
+      };
+const assertFreshJsonTimestamp = guard ? guard.assertFreshJsonTimestamp : () => {};
+
 const LEGADO = 'legado.json';
 const HEALTH = 'health/source_health.json';
 const QFILE = 'quarantine.json';
@@ -195,19 +216,69 @@ try {
     }
 
     // ── 落盘（到这里所有闸门都已通过）──
-    fs.writeFileSync(QFILE, JSON.stringify(qOut, null, 1));
+    //
+    // 2026-11-29：从 fs.writeFileSync 换成 writeAndVerify + 自洽校验。
+    // 事故教训见 src/artifact-guard.js 头部：score.js 那次是「写对了字段名
+    // 但算错了内容」，exit 0 掩盖了问题，10 分钟后才在下游爆出来。
+    // 这里的三条恒等式如果破了，说明隔离池逻辑本身有 bug，
+    // 宁可当场停下也不能把错的成品推给手机。
+    const qStartedAt = Date.now();
+
+    writeAndVerify(QFILE, JSON.stringify(qOut, null, 1), (parsed) => {
+        if (!Array.isArray(parsed)) throw new Error('隔离名单不是数组');
+        if (parsed.length !== qOut.length) {
+            throw new Error('隔离名单条目数不符: ' + parsed.length + ' vs ' + qOut.length);
+        }
+    });
+
     // 完整源对象快照（供下轮隔离池复测）。由 update.yml 一并提交。
-    try { fs.writeFileSync('quarantine-stash.json', JSON.stringify(stash)); }
-    catch (e) {
+    try {
+        writeAndVerify(STASH, JSON.stringify(stash));
+    } catch (e) {
         console.error('× 隔离池快照写入失败（拒绝发布，避免下轮复测失去依据）: ' + e.message);
         process.exit(1);
     }
 
     const changed = stripped > 0 || released.length > 0 || toBan.length > 0;
-    if (stripped > 0) fs.writeFileSync(LEGADO, JSON.stringify(out));
+
+    // ── 成品自洽校验（必须写盘后先验，再决定要不要覆盖 legado.json）──
+    // 恒等式：total - stripped = out.length
+    // 破了说明「说要剔除 stripped 个」和「实际剔除后的长度」对不上，
+    // 这种情况下覆盖 legado.json 会发出一个数量错误的成品。
+    if (total - stripped !== out.length) {
+        console.error('× 隔离池自洽校验失败: total(' + total + ') - stripped(' + stripped +
+            ') = ' + (total - stripped) + ' ≠ 成品长度 ' + out.length);
+        console.error('  拒绝写 legado.json —— 否则会发出数量错误的成品');
+        process.exit(1);
+    }
+
+    // 剔除后仍须满足下限，二次确认（MIN_KEEP 检查在上文已做过一次，
+    // 这里防的是「上文算 stripped 用了一个值、这里实际写另一个值」）
+    if (out.length < MIN_KEEP) {
+        console.error('× 隔离后成品仅 ' + out.length + ' 个 < 下限 ' + MIN_KEEP + '，拒绝发布');
+        process.exit(1);
+    }
+
+    if (stripped > 0) {
+        writeAndVerify(LEGADO, JSON.stringify(out), (parsed) => {
+            if (!Array.isArray(parsed)) throw new Error('legado.json 不是数组');
+            if (parsed.length !== out.length) {
+                throw new Error('legado.json 写后长度不符: ' + parsed.length + ' vs ' + out.length);
+            }
+            // 被隔离的 URL 不得残留在成品里
+            const banned = new Set(qOut.map((x) => norm(x.url)));
+            const leaked = parsed.filter((s) => banned.has(norm(s.bookSourceUrl)));
+            if (leaked.length) {
+                throw new Error(
+                    '被隔离的源仍残留在成品里 ' + leaked.length + ' 个，例如: ' +
+                    String(leaked[0].bookSourceName || leaked[0].bookSourceUrl)
+                );
+            }
+        });
+    }
 
     fs.mkdirSync('reports', { recursive: true });
-    fs.writeFileSync(REPORT, JSON.stringify({
+    writeAndVerify(REPORT, JSON.stringify({
         generatedAt: NOW,
         totalBefore: total,
         totalAfter: out.length,
@@ -216,7 +287,19 @@ try {
         quarantineSize: qOut.length,
         stripped,
         changed,
-    }, null, 1));
+    }, null, 1), (parsed) => {
+        // 报告里的数字必须和实际情况一致
+        if (parsed.totalBefore - parsed.stripped !== parsed.totalAfter) {
+            throw new Error('报告内部不自洽: totalBefore - stripped ≠ totalAfter');
+        }
+        if (parsed.totalAfter !== out.length) {
+            throw new Error('报告的 totalAfter 与实际成品长度不符');
+        }
+        if (parsed.quarantineSize !== qOut.length) {
+            throw new Error('报告的 quarantineSize 与实际名单长度不符');
+        }
+        assertFreshJsonTimestamp(parsed, qStartedAt, 'generatedAt', 5000);
+    });
 
     console.log('隔离池: 成品 ' + total + ' → ' + out.length +
         '（本轮新增隔离 ' + toBan.length + '，解除 ' + released.length + '，名单共 ' + qOut.length + '，剔除 ' + stripped + '）');
