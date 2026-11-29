@@ -613,14 +613,22 @@ else bad('export-health-json.js', '缺失');
 
   // 4) 现有报告若存在，实测一次自洽
   //
-  // 注意：仓库里的报告可能是「上一轮留下的旧报告」（比如 CI 阻断期间的残留），
-  // 它和当前 legado.json 本来就可能对不上。这里只在报告**已被本轮 score.js 重写**
-  // （含 js-dependent 层）时才做严格要求，否则仅提示、不算失败。
+  // ⚠ 只校验「各层之和 = total」，**不**比对 legado.json 的源数。
+  //
+  // 原因（2026-11-29 修正）：update.yml 的执行顺序是
+  //     score.js(262) → fuse.js(268) → quarantine.js(291)
+  // score 生成报告时还没跑 quarantine，那时 legado 里是 683 个源；
+  // quarantine 剔掉死源后 legado 变成 680。所以「事后用工作区文件比对」
+  // 天然对不上——这不是缺陷，是流水线顺序决定的。
+  //
+  // 「报告与成品一致」这条严格校验放在 verify-product.js 里做，
+  // 它在 score 之后、fuse 之前运行，那一刻两者必然是同一快照。
+  // 本测试跑在 checkout 后的静态状态，只能验内部自洽。
+  //
   // 判定「是否本轮重写」：新格式必然包含 js-dependent 这个键。
-  if (fs.existsSync('reports/source_scores.json') && fs.existsSync('legado.json')) {
+  if (fs.existsSync('reports/source_scores.json')) {
     try {
       const s = JSON.parse(fs.readFileSync('reports/source_scores.json', 'utf8'));
-      const L = JSON.parse(fs.readFileSync('legado.json', 'utf8'));
       const isNewFormat = !!(s.layers && Object.prototype.hasOwnProperty.call(s.layers, 'js-dependent'));
 
       let sum = 0;
@@ -630,10 +638,8 @@ else bad('export-health-json.js', '缺失');
         ok('source_scores.json 为旧格式（无 js-dependent），跳过自洽校验；重跑 score.js 后生效');
       } else if (sum !== (s.total || 0)) {
         bad('报告各层之和 ≠ total', sum + ' vs ' + s.total);
-      } else if (typeof s.total === 'number' && s.total !== L.length) {
-        bad('报告 total 与成品不符', s.total + ' vs ' + L.length);
       } else {
-        ok('source_scores.json 分层自洽（各层和 = total = ' + L.length + '）');
+        ok('source_scores.json 分层自洽（各层和 = total = ' + s.total + '）');
       }
     } catch (e) {
       bad('报告解析', e.message);
