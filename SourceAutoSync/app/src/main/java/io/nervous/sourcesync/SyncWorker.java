@@ -122,6 +122,14 @@ public class SyncWorker extends Worker {
 
     private static final int BATCH = 80;
 
+    // ── 批量删除安全阈值（v3.27，2026-11-29）────────────────────────────
+    // 防止仓库侧数据异常时把用户手机上的书源大批清空。
+    // 判定条件：删除量 > DELETE_MAX_ABS 且 > 旧清单的 DELETE_MAX_RATIO。
+    // 触发后本轮不删除任何源，只上报——这些源下一轮会重新出现在仓库里，
+    // 「不删」不会有副作用。阈值与仓库侧 fuse.js 的 30% 熔断保持一致。
+    private static final int DELETE_MAX_ABS = 20;
+    private static final float DELETE_MAX_RATIO = 0.30f;
+
     /** 本地健康缓存条目：每个源的手机端可达性记录 */
     static class HealthEntry {
         long lastCheck;          // 上次探测时间戳（ms）
@@ -333,6 +341,25 @@ public class SyncWorker extends Worker {
      * bookSources/delete 会 GSON 反序列化后只取 bookSourceUrl 删除
      * （SourceHelp.deleteBookSources），字段越少 binder 传输越安全。
      */
+    /**
+     * 对比上次写入的书源与本次清单，找出「仓库已剔除」的旧源。
+     *
+     * v3.27 新增批量删除上限保护（2026-11-29）：
+     *
+     * 此前这个函数无任何数量上限——只要 oldArr 里有、newArr 里没有，就全部返回删除。
+     * 风险场景：仓库侧 filter.js 出故障（例如上游返回畸形数据、隔离池比例算错、
+     * 或类似 2026-11-29 那次「评分报告漏层导致成品异常」），成品源数骤降，
+     * 同步器就会照着删——用户手机上的书源被大批清空，且无法自动恢复
+     * （仓库恢复后源会重新下发，但用户手动的排序/备注已丢）。
+     *
+     * 保护策略与仓库侧 fuse.js 的设计保持一致：
+     *   · 删除量超过旧清单的 30% 且绝对数 > 20 → 判定为「仓库数据异常」，
+     *     本轮不做任何删除，只上报；等下一轮（仓库修好后）自然恢复。
+     *   · 这些源会在下一轮重新出现在 newArr 里，因此「不删」不会有副作用。
+     *
+     * 阈值取 30% 而非更低，是因为正常运营中「一批死站集中下架」确实会超过 10%；
+     * 取 30% + 绝对数下限 20，能覆盖正常波动，只在真正异常时刹车。
+     */
     private JSONArray diffSources(JSONArray oldArr, JSONArray newArr) {
         Set<String> keep = new java.util.HashSet<>();
         for (int i = 0; i < newArr.length(); i++) {
@@ -350,6 +377,18 @@ public class SyncWorker extends Worker {
                 out.put(new JSONObject().put("bookSourceUrl", url));
             } catch (JSONException ignored) {}
         }
+
+        // 批量删除上限保护（见方法注释）
+        int toDelete = out.length();
+        int oldCount = oldArr.length();
+        if (oldCount > 0 && toDelete > DELETE_MAX_ABS && toDelete > oldCount * DELETE_MAX_RATIO) {
+            int pct = Math.round(toDelete * 100f / oldCount);
+            prog("⚠ 本轮拟删除 " + toDelete + "/" + oldCount + " 个（" + pct
+                    + "%），超过安全阈值（>" + Math.round(DELETE_MAX_RATIO * 100) + "%），"
+                    + "判定仓库数据异常，本轮跳过删除");
+            return new JSONArray();   // 不删，等下一轮
+        }
+
         return out;
     }
 

@@ -483,6 +483,48 @@ else bad('export-health-json.js', '缺失');
 }
 
 // ============================================================
+// ⑮-b 同步器必须有批量删除上限保护（v3.27，2026-11-29）
+// ------------------------------------------------------------
+// 背景：diffSources() 原本会把「上次写过、本次不在仓库」的源**全部**删除，
+// 没有任何数量上限。正常运营没问题，但仓库侧一出故障（比如 2026-11-29 那次
+// score.js 漏层导致成品异常、或 filter.js 误删），手机上的书源会被大批清空，
+// 且用户的手动排序/备注不可恢复。
+//
+// 保护策略与仓库侧 fuse.js 的 30% 熔断对齐：
+//   删除量 > 20 个 且 > 旧清单 30% → 本轮不删，只上报
+// 这些源下一轮会重新出现在仓库里，所以「不删」无副作用。
+{
+  const sync = fs.readFileSync(
+    'SourceAutoSync/app/src/main/java/io/nervous/sourcesync/SyncWorker.java',
+    'utf8'
+  );
+
+  if (/DELETE_MAX_ABS\s*=\s*\d+/.test(sync) && /DELETE_MAX_RATIO\s*=\s*0\.\d+f/.test(sync))
+    ok('同步器定义了批量删除阈值常量（DELETE_MAX_ABS / DELETE_MAX_RATIO）');
+  else bad('缺批量删除阈值', '仓库数据异常时会清空用户书源，且不可恢复');
+
+  // diffSources 里必须有真正的拦截逻辑（不是只定义了常量不用）
+  const dm = sync.match(/private JSONArray diffSources[\s\S]*?\n    \}/);
+  const body = dm ? dm[0] : '';
+  if (body && /toDelete\s*>\s*DELETE_MAX_ABS/.test(body) && /return new JSONArray\(\)/.test(body))
+    ok('diffSources 在超阈值时返回空清单（真的跳过删除）');
+  else bad('阈值未生效', '常量定义了但 diffSources 里没有拦截分支');
+
+  // 阈值取的必须是「百分比 + 绝对值」双条件，只有百分比会在源少时误触发
+  if (/toDelete\s*>\s*oldCount\s*\*\s*DELETE_MAX_RATIO/.test(body))
+    ok('删除保护用「绝对值 + 百分比」双条件（避免源少时误拦）');
+  else bad('保护条件不完整', '只看比值会在小清单上误触发');
+
+  // 版本号必须已提升（改逻辑不提版本，用户无法判断该不该升级）
+  const gradle = fs.existsSync('SourceAutoSync/app/build.gradle')
+    ? fs.readFileSync('SourceAutoSync/app/build.gradle', 'utf8')
+    : '';
+  const vc = /versionCode\s+(\d+)/.exec(gradle);
+  if (vc && Number(vc[1]) >= 33) ok('同步器 versionCode 已提升到 ' + vc[1]);
+  else bad('版本未提升', '当前 versionCode=' + (vc ? vc[1] : '?') + '，含新保护逻辑应为 ≥33');
+}
+
+// ============================================================
 // ⑯ 追更题库必须以「完结老书」为主，且判定基准不依赖人工绝对值
 // ------------------------------------------------------------
 // 2026-11-10 实测教训（这是本仓库最贵的一课）：
