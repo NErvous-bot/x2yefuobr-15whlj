@@ -75,12 +75,48 @@ jobs:
           # 本 job 只编译 Android APK 并提交产物，不执行任何书源脚本。
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git config --local url."https://x-access-token:${GH_TOKEN}@github.com/".insteadOf "https://github.com/"
           cp SourceAutoSync/app/build/outputs/apk/release/app-release.apk sync-app.apk
           git add sync-app.apk
-          git diff --cached --quiet && echo "APK未变化，跳过发布" && exit 0
+          if git diff --cached --quiet; then
+            echo "APK未变化，跳过发布"
+            exit 0
+          fi
           git commit -m "发布 sync-app.apk"
-          # 普通 push：远端已变化会失败，不会强制覆盖——与 update.yml/source-audit.yml 统一走 repo-main-writer 并发锁
+
+          # ── 推送前先 rebase（2026-11-29 修）──────────────────────────
+          # 事故：run #65 编译成功、artifact 也在，但第 11 步 push 被拒，
+          # 因为 update.yml 在同一时段推送了 auto update 提交。
+          # repo-main-writer 并发锁只保证两个 workflow 不**同时**跑，
+          # 但本作业 checkout 的是排队时刻的 HEAD，拿到锁时远端已经前进。
+          #
+          # 现在与 update.yml 采用同一套 rebase 策略：
+          # 冲突时取 --theirs（rebase 语义下 = 本轮提交），
+          # 因为 sync-app.apk 是本轮刚重新编译的产物，必须保留。
+          # 若 rebase 后仍有未解决冲突，宁可本轮不推送（下轮重编）。
+          if ! git pull --rebase origin main; then
+            if [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ]; then
+              echo "::warning::rebase 冲突，逐个取本轮产物"
+              for f in $(git diff --name-only --diff-filter=U); do
+                # rebase 时 --theirs 才是「本轮的提交」
+                git checkout --theirs -- "$f" 2>/dev/null || git checkout --ours -- "$f"
+                git add -- "$f"
+              done
+              if [ -n "$(git diff --name-only --diff-filter=U)" ]; then
+                echo "::error::仍有未解决冲突，本轮不推送"
+                git diff --name-only --diff-filter=U
+                exit 1
+              fi
+              GIT_EDITOR=true git rebase --continue
+            else
+              echo "::error::拉取失败且无进行中的 rebase，本轮不推送"
+              exit 1
+            fi
+          fi
+
+          # 普通 push：远端再变化仍会失败，但不会强制覆盖，符合单一写入者原则
           git push origin HEAD:main
+          echo "APK 已发布：$(git rev-parse --short HEAD)"
