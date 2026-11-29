@@ -1,5 +1,5 @@
 {
- "generatedAt": 1794042581886,
+ "generatedAt": 1795924698841,
  "rules": {
   "rootMultislash": "collapse-root-only",
   "nonRootDoubleSlash": "keep-and-report",
@@ -14,17 +14,17 @@
  "normalized": [],
  "merged": [
   {
-   "canonicalUrl": "http://www.fbook.net/",
+   "canonicalUrl": "https://soshuw.net#🎃",
    "basis": "lastUpdateTime",
    "kept": {
-    "name": "书盟小说",
-    "origUrl": "http://www.fbook.net/",
-    "healthKey": "http://www.fbook.net"
+    "name": "搜书网",
+    "origUrl": "https://soshuw.net#🎃",
+    "healthKey": "https://soshuw.net"
    },
    "dropped": {
-    "name": "书盟小说",
-    "origUrl": "http://www.fbook.net/",
-    "healthKey": "http://www.fbook.net"
+    "name": "搜书网",
+    "origUrl": "https://soshuw.net#🎃",
+    "healthKey": "https://soshuw.net"
    },
    "healthKeyMoved": false
   }
@@ -40,19 +40,19 @@
   },
   {
    "type": "www-or-host-variant-kept",
-   "host": "yqk.net",
-   "urls": [
-    "https://www.yqk.net",
-    "http://www.yqk.net/"
-   ]
-  },
-  {
-   "type": "www-or-host-variant-kept",
    "host": "m.gulongbbs.com",
    "urls": [
     "https://m.gulongbbs.com/wuxia",
     "http://m.gulongbbs.com/wuxia",
     "https://m.gulongbbs.com/zhentan/"
+   ]
+  },
+  {
+   "type": "www-or-host-variant-kept",
+   "host": "yqk.net",
+   "urls": [
+    "https://www.yqk.net",
+    "http://www.yqk.net/"
    ]
   },
   {
@@ -193,6 +193,14 @@
   },
   {
    "type": "www-or-host-variant-kept",
+   "host": "fbook.net",
+   "urls": [
+    "http://www.fbook.net/",
+    "http://fbook.net/"
+   ]
+  },
+  {
+   "type": "www-or-host-variant-kept",
    "host": "m.biqugse.com",
    "urls": [
     "http://www.m.biqugse.com/",
@@ -205,15 +213,6 @@
    "urls": [
     "http://gugehk.org",
     "http://www.gugehk.org"
-   ]
-  },
-  {
-   "type": "www-or-host-variant-kept",
-   "host": "novel.tingroom.com",
-   "urls": [
-    "http://novel.tingroom.com/wap/index.php",
-    "http://novel.tingroom.com/wap",
-    "http://novel.tingroom.com"
    ]
   },
   {

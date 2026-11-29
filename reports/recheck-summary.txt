@@ -2,24 +2,28 @@
 旧报告 HEAD vs 新报告（只读复查，未修改任何书源）
 
 ━━ 迁移矩阵 ━━
-  152  available->available
-    1  available->broken
-    8  available->untestable
-    1  broken->broken
-    1  broken->removed
-    9  untestable->available
-    3  untestable->broken
-  499  untestable->untestable
-新增源 6
+  147  available->available
+    2  available->broken
+   14  available->untestable
+    1  broken->available
+    3  broken->broken
+    2  broken->removed
+    6  untestable->available
+   11  untestable->broken
+  493  untestable->untestable
+新增源 3
 
-━━ 一级复查：旧可用 → 确认坏 1 ━━
-  FLAPPING 1
-  [FLAPPING 4/5] 吾看书 | 阶段: OTHER,OTHER,PASS,OTHER,CONTENT_EMPTY | 特征: POST+js规则
+━━ 一级复查：旧可用 → 确认坏 2 ━━
+  UNTESTABLE_RULE 1
+  REAL_DEATH_CANDIDATE 1
+  [UNTESTABLE_RULE 0/5] PO18文学#4 | 阶段: HTTP_500,HTTP_500,HTTP_500,HTTP_500,HTTP_500 | 特征: POST
+  [REAL_DEATH_CANDIDATE 0/5] 桔纸书屋 | 阶段: CONTENT_EMPTY,CONTENT_EMPTY,CONTENT_EMPTY,CONTENT_EMPTY,CONTENT_EMPTY | 特征: POST+GBK+js规则
 
 ━━ 二级复查：旧BL不可测 → 确认坏 0（保险丝模式：跳过实测） ━━
 
-━━ 往轮候选终态 0（基线 39b54f9） ━━
+━━ 往轮候选终态 1（基线 cb1c8d8） ━━
+  [RECOVERED] (T1 原FLAPPING) 吾看书 h=88 [三关全过（第1本正文为空，换书后通过）] recent=pass/pass/pass/fail/pass flap=true
 
 ━━ 保险丝判定 ━━
-PASS：旧可用 → 确认坏 = 1（均属抖动/疑似误判，禁止删除即可）
+BLOCKED：存在 1 个旧可用→稳定死亡，须人工定位 aging-test.js 或确认站点真死
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

@@ -1,5 +1,5 @@
 {
- "generatedAt": 1794305047719,
+ "generatedAt": 1795924281109,
  "outcome": "no-change",
  "addedThisRound": 0,
  "failedUpstreams": [],
@@ -12,7 +12,7 @@
  "tested": 0,
  "admitted": 0,
  "harvestedTotal": 0,
- "degraded": true,
+ "degraded": false,
  "upstreams": [
   {
    "id": "tickmao",
@@ -33,14 +33,14 @@
    "name": "jiwangyihao/bilinovel",
    "license": "MPL-2.0",
    "adult": false,
-   "fetched": 0,
+   "fetched": 2,
    "candidates": 0,
    "tested": 0,
    "admitted": 0,
    "skippedAdult": 0,
-   "notModified": true,
+   "notModified": false,
    "error": "",
-   "outcome": "not-modified"
+   "outcome": "no-new"
   },
   {
    "id": "jiwangyihao-bilinovel-like",

@@ -1,12 +1,12 @@
 {
- "generatedAt": 1794304851788,
- "product": 682,
- "covered": 679,
+ "generatedAt": 1795924073168,
+ "product": 683,
+ "covered": 680,
  "coverageRatio": 0.9956,
  "uncovered": [
-  "https://newsmiss.lofter.com",
-  "https://mnlt.syosetu.com/top/top",
-  "https://noc.syosetu.com/top/top"
+  "https://m.yuedu.163.com",
+  "http://www.23hh.la",
+  "https://m.powenxue2.com"
  ],
  "orphan": [],
  "droppedRows": 0,
