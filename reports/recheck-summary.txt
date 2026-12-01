@@ -2,28 +2,24 @@
 旧报告 HEAD vs 新报告（只读复查，未修改任何书源）
 
 ━━ 迁移矩阵 ━━
-  147  available->available
-    2  available->broken
-   14  available->untestable
-    1  broken->available
-    3  broken->broken
-    2  broken->removed
+  145  available->available
+    9  available->untestable
+    2  broken->available
+   14  broken->broken
+    2  broken->untestable
     6  untestable->available
-   11  untestable->broken
-  493  untestable->untestable
-新增源 3
+    5  untestable->broken
+  497  untestable->untestable
+新增源 0
 
-━━ 一级复查：旧可用 → 确认坏 2 ━━
-  UNTESTABLE_RULE 1
-  REAL_DEATH_CANDIDATE 1
-  [UNTESTABLE_RULE 0/5] PO18文学#4 | 阶段: HTTP_500,HTTP_500,HTTP_500,HTTP_500,HTTP_500 | 特征: POST
-  [REAL_DEATH_CANDIDATE 0/5] 桔纸书屋 | 阶段: CONTENT_EMPTY,CONTENT_EMPTY,CONTENT_EMPTY,CONTENT_EMPTY,CONTENT_EMPTY | 特征: POST+GBK+js规则
+━━ 一级复查：旧可用 → 确认坏 0 ━━
 
-━━ 二级复查：旧BL不可测 → 确认坏 0（保险丝模式：跳过实测） ━━
+━━ 二级复查：旧BL不可测 → 确认坏 1（保险丝模式：跳过实测） ━━
 
-━━ 往轮候选终态 1（基线 cb1c8d8） ━━
-  [RECOVERED] (T1 原FLAPPING) 吾看书 h=88 [三关全过（第1本正文为空，换书后通过）] recent=pass/pass/pass/fail/pass flap=true
+━━ 往轮候选终态 2（基线 39e5596） ━━
+  [RECOVERED] (T1 原UNTESTABLE_RULE) PO18文学#4 h=97 [三关全过] recent=pass/pass/pass/fail/pass flap=true
+  [STILL_BROKEN] (T1 原REAL_DEATH_CANDIDATE) 桔纸书屋 h=63 [正文不足200字（实得0）；另换 2 本仍失败] recent=pass/pass/pass/fail/fail flap=true
 
 ━━ 保险丝判定 ━━
-BLOCKED：存在 1 个旧可用→稳定死亡，须人工定位 aging-test.js 或确认站点真死
+PASS：旧可用 → 确认坏 = 0
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

@@ -1,112 +1,25 @@
 {
- "generatedAt": 1795924777592,
- "runAt": "2026-11-29T03:59:37.592Z",
+ "generatedAt": 1796154091190,
+ "runAt": "2026-12-01T19:41:31.190Z",
  "oldRef": "HEAD",
- "baselineSha": "cb1c8d838271c9dd1fd56dbcfed9da9724bd4f83",
- "tier1": [
-  {
-   "name": "PO18文学#4",
-   "url": "https://www.po18.asia",
-   "traits": [
-    "POST"
-   ],
-   "oldNote": "三关全过",
-   "newNote": "搜索无结果",
-   "attempts": [
-    {
-     "pass": false,
-     "kind": "skip",
-     "stage": "HTTP_500",
-     "reason": "搜索HTTP 500"
-    },
-    {
-     "pass": false,
-     "kind": "skip",
-     "stage": "HTTP_500",
-     "reason": "搜索HTTP 500"
-    },
-    {
-     "pass": false,
-     "kind": "skip",
-     "stage": "HTTP_500",
-     "reason": "搜索HTTP 500"
-    },
-    {
-     "pass": false,
-     "kind": "skip",
-     "stage": "HTTP_500",
-     "reason": "搜索HTTP 500"
-    },
-    {
-     "pass": false,
-     "kind": "skip",
-     "stage": "HTTP_500",
-     "reason": "搜索HTTP 500"
-    }
-   ],
-   "verdict": "UNTESTABLE_RULE"
-  },
-  {
-   "name": "桔纸书屋",
-   "url": "https://m.juzhishuwu.com",
-   "traits": [
-    "POST",
-    "GBK",
-    "js规则"
-   ],
-   "oldNote": "三关全过",
-   "newNote": "正文不足200字（实得0）；另换 2 本仍失败",
-   "attempts": [
-    {
-     "pass": false,
-     "kind": "fail",
-     "stage": "CONTENT_EMPTY",
-     "reason": "正文不足200字（实得0）；另换 2 本仍失败"
-    },
-    {
-     "pass": false,
-     "kind": "fail",
-     "stage": "CONTENT_EMPTY",
-     "reason": "正文不足200字（实得0）；另换 2 本仍失败"
-    },
-    {
-     "pass": false,
-     "kind": "fail",
-     "stage": "CONTENT_EMPTY",
-     "reason": "正文不足200字（实得0）；另换 2 本仍失败"
-    },
-    {
-     "pass": false,
-     "kind": "fail",
-     "stage": "CONTENT_EMPTY",
-     "reason": "正文不足200字（实得0）；另换 2 本仍失败"
-    },
-    {
-     "pass": false,
-     "kind": "fail",
-     "stage": "CONTENT_EMPTY",
-     "reason": "正文不足200字（实得0）；另换 2 本仍失败"
-    }
-   ],
-   "verdict": "REAL_DEATH_CANDIDATE"
-  }
- ],
+ "baselineSha": "39e5596f73ae0cfc04828912153264e6219cccfd",
+ "tier1": [],
  "tier2": [],
  "resolved": [
   {
-   "name": "吾看书",
-   "url": "https://www.wukanshu.cc",
+   "name": "PO18文学#4",
+   "url": "https://www.po18.asia",
    "tier": 1,
-   "prevVerdict": "FLAPPING",
+   "prevVerdict": "UNTESTABLE_RULE",
    "state": "RECOVERED",
    "evidence": {
-    "health": 88,
+    "health": 97,
     "search": true,
     "toc": true,
     "content": true,
-    "chapters": 24,
-    "contentLen": 747,
-    "note": "三关全过（第1本正文为空，换书后通过）",
+    "chapters": 30,
+    "contentLen": 1556,
+    "note": "三关全过",
     "flapping": true,
     "recent": [
      "pass",
@@ -115,7 +28,32 @@
      "fail",
      "pass"
     ],
-    "checkedAt": 1795924073168
+    "checkedAt": 1796153487628
+   }
+  },
+  {
+   "name": "桔纸书屋",
+   "url": "https://m.juzhishuwu.com",
+   "tier": 1,
+   "prevVerdict": "REAL_DEATH_CANDIDATE",
+   "state": "STILL_BROKEN",
+   "evidence": {
+    "health": 63,
+    "search": true,
+    "toc": true,
+    "content": false,
+    "chapters": 45,
+    "contentLen": 0,
+    "note": "正文不足200字（实得0）；另换 2 本仍失败",
+    "flapping": true,
+    "recent": [
+     "pass",
+     "pass",
+     "pass",
+     "fail",
+     "fail"
+    ],
+    "checkedAt": 1796153487628
    }
   }
  ]

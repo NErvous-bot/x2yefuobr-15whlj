@@ -1,26 +1,71 @@
 {
- "generatedAt": 1794305640620,
+ "generatedAt": 1796154091254,
  "totalBefore": 682,
- "totalAfter": 680,
+ "totalAfter": 667,
  "newThisRound": [
   {
-   "url": "http://www.biquge.xin",
+   "url": "https://www.168txt.org/",
+   "name": "168小说"
+  },
+  {
+   "url": "https://www.yeban360.com",
+   "name": "🌸夜伴书屋"
+  },
+  {
+   "url": "https://bbs.yamibo.com",
+   "name": "百合论坛"
+  },
+  {
+   "url": "https://www.zhaogushi.cn",
+   "name": "找故事网"
+  },
+  {
+   "url": "https://www.bqgga.com#🎃",
    "name": "笔趣阁"
   },
   {
-   "url": "https://www.xiaoshuo.com.tw",
-   "name": "繁體小說网"
-  }
- ],
- "releasedThisRound": [
+   "url": "https://m.bqg225.com/",
+   "name": "笔趣阁225"
+  },
   {
-   "url": "http://www.23hh.la/",
-   "name": "爱尚小说（优）",
-   "reason": "stable-dead",
-   "since": 1793165839985
+   "url": "http://www.17k.com",
+   "name": "青困小说5"
+  },
+  {
+   "url": "https://h5.17k.com/",
+   "name": "🍊 17K小说网"
+  },
+  {
+   "url": "https://m.shuhui8.cc",
+   "name": "书汇小说8"
+  },
+  {
+   "url": "https://m.bqg18.cc/",
+   "name": "笔趣阁18"
+  },
+  {
+   "url": "http://www.hongyue.org#🎃",
+   "name": "红月"
+  },
+  {
+   "url": "http://www.ranwen1.cc/",
+   "name": "燃文小说"
+  },
+  {
+   "url": "https://mnlt.syosetu.com/top/top/",
+   "name": "ムーンライトノベルズ"
+  },
+  {
+   "url": "https://noc.syosetu.com/top/top/",
+   "name": "ノクターンノベルズ"
+  },
+  {
+   "url": "https://m.txt80.cc/",
+   "name": "八零电子（导）"
   }
  ],
- "quarantineSize": 318,
- "stripped": 2,
+ "releasedThisRound": [],
+ "quarantineSize": 333,
+ "stripped": 15,
  "changed": true
 }

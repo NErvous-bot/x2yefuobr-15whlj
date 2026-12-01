@@ -1,10 +1,9 @@
 {
- "generatedAt": 1795924073168,
- "product": 683,
+ "generatedAt": 1796153487628,
+ "product": 682,
  "covered": 680,
- "coverageRatio": 0.9956,
+ "coverageRatio": 0.9971,
  "uncovered": [
-  "https://m.yuedu.163.com",
   "http://www.23hh.la",
   "https://m.powenxue2.com"
  ],

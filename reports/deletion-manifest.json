@@ -4,6 +4,11 @@
   "reason": "probe-dead",
   "evidence": "domain dead: http://www.taijizhidian.com"
  },
+ "http://m.yuzhaiwu520.org": {
+  "name": "🚬 御宅屋③",
+  "reason": "probe-dead",
+  "evidence": "domain dead: http://m.yuzhaiwu520.org"
+ },
  "https://www.18shuku.com": {
   "name": "🙈十八书库",
   "reason": "manual-confirmed",
@@ -18,11 +23,6 @@
   "name": "七猫小说",
   "reason": "aging-failed",
   "evidence": "搜索无结果"
- },
- "https://www.99duxiaoshuo.com": {
-  "name": "九九读小说",
-  "reason": "aging-failed",
-  "evidence": "搜索接口404"
  },
  "http://app.jjwxc.org": {
   "name": "晋江文学城",
@@ -164,6 +164,11 @@
   "reason": "aging-failed",
   "evidence": "搜索无结果"
  },
+ "https://www.tmwk9.com": {
+  "name": "🔥 甜梦文库①",
+  "reason": "aging-failed",
+  "evidence": "搜索无结果"
+ },
  "https://www.c66c.com": {
   "name": "🎉笔趣库②",
   "reason": "aging-failed",
@@ -199,11 +204,6 @@
   "reason": "aging-failed",
   "evidence": "正文不足200字（实得0）；另换 2 本仍失败"
  },
- "http://www.daomubiji.org": {
-  "name": "盗墓笔记全集",
-  "reason": "aging-failed",
-  "evidence": "搜索无结果"
- },
  "http://www.88xiaoshuo.com": {
   "name": "88小说网",
   "reason": "aging-failed",
@@ -228,6 +228,11 @@
   "name": "🔖三八小说网",
   "reason": "aging-failed",
   "evidence": "目录为空"
+ },
+ "http://www.8kbook.com": {
+  "name": "🔖八块小说网",
+  "reason": "aging-failed",
+  "evidence": "正文不足200字（实得0）"
  },
  "http://www.wikiyuedu.com": {
   "name": "维基阅读",
@@ -268,10 +273,5 @@
   "name": "💰 咪咕阅读",
   "reason": "aging-failed",
   "evidence": "搜索无结果"
- },
- "https://soshuw.net": {
-  "name": "搜书网",
-  "reason": "canon-merged",
-  "evidence": "merged into https://soshuw.net#🎃 basis=lastUpdateTime"
  }
 }
