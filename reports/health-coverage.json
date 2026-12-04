@@ -1,13 +1,12 @@
 {
- "generatedAt": 1796153487628,
- "product": 682,
- "covered": 680,
- "coverageRatio": 0.9971,
+ "generatedAt": 1796392042156,
+ "product": 666,
+ "covered": 665,
+ "coverageRatio": 0.9985,
  "uncovered": [
-  "http://www.23hh.la",
-  "https://m.powenxue2.com"
+  "http://www.87shuwu.cc"
  ],
  "orphan": [],
- "droppedRows": 0,
+ "droppedRows": 2,
  "note": "eval 在 filter 之前运行；uncovered 为本轮 filter 新并入、尚未测过的源。下一轮会被正常覆盖。"
 }

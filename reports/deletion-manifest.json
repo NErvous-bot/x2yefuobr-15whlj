@@ -1,4 +1,14 @@
 {
+ "https://minipapi.sfacg.com": {
+  "name": "安轻小说",
+  "reason": "probe-dead",
+  "evidence": "domain dead: https://minipapi.sfacg.com"
+ },
+ "http://fbook.net": {
+  "name": "书盟小说",
+  "reason": "probe-dead",
+  "evidence": "domain dead: http://fbook.net"
+ },
  "http://www.taijizhidian.com": {
   "name": "周易易学",
   "reason": "probe-dead",
@@ -23,6 +33,11 @@
   "name": "七猫小说",
   "reason": "aging-failed",
   "evidence": "搜索无结果"
+ },
+ "https://www.soshuw.net": {
+  "name": "搜书网",
+  "reason": "aging-failed",
+  "evidence": "搜索接口404"
  },
  "http://app.jjwxc.org": {
   "name": "晋江文学城",
@@ -89,6 +104,11 @@
   "reason": "aging-failed",
   "evidence": "搜索接口404"
  },
+ "https://www.bqgga.com": {
+  "name": "笔趣阁",
+  "reason": "aging-failed",
+  "evidence": "搜索无结果"
+ },
  "http://www.txtdown.cc": {
   "name": "下书网",
   "reason": "aging-failed",
@@ -118,11 +138,6 @@
   "name": "新御书屋",
   "reason": "aging-failed",
   "evidence": "正文不足200字（实得0）；另换 2 本仍失败"
- },
- "http://www.87shuwu.cc": {
-  "name": "霸气书屋",
-  "reason": "aging-failed",
-  "evidence": "搜索无结果"
  },
  "https://www.biquwu.cc": {
   "name": "笔趣阁",
@@ -179,8 +194,13 @@
   "reason": "aging-failed",
   "evidence": "搜索无结果"
  },
- "https://www.lalashuwu.com": {
-  "name": "啦啦书屋",
+ "https://noc.syosetu.com/top/top": {
+  "name": "ノクターンノベルズ",
+  "reason": "aging-failed",
+  "evidence": "搜索无结果"
+ },
+ "https://mnlt.syosetu.com/top/top": {
+  "name": "ムーンライトノベルズ",
   "reason": "aging-failed",
   "evidence": "搜索无结果"
  },
@@ -194,15 +214,15 @@
   "reason": "aging-failed",
   "evidence": "搜索接口404"
  },
- "https://www.rourouwu.info": {
-  "name": "☆肉肉屋☆",
-  "reason": "aging-failed",
-  "evidence": "搜索无结果"
- },
  "https://readnovelfull.com": {
   "name": "🔖博览群书",
   "reason": "aging-failed",
   "evidence": "正文不足200字（实得0）；另换 2 本仍失败"
+ },
+ "http://www.daomubiji.org": {
+  "name": "盗墓笔记全集",
+  "reason": "aging-failed",
+  "evidence": "搜索无结果"
  },
  "http://www.88xiaoshuo.com": {
   "name": "88小说网",
@@ -219,6 +239,11 @@
   "reason": "aging-failed",
   "evidence": "搜索无结果"
  },
+ "https://h5.17k.com": {
+  "name": "🍊 17K小说网",
+  "reason": "aging-failed",
+  "evidence": "搜索无结果"
+ },
  "https://yuwangshe.in": {
   "name": "🔴新欲望社[分页]",
   "reason": "aging-failed",
@@ -232,7 +257,7 @@
  "http://www.8kbook.com": {
   "name": "🔖八块小说网",
   "reason": "aging-failed",
-  "evidence": "正文不足200字（实得0）"
+  "evidence": "目录为空"
  },
  "http://www.wikiyuedu.com": {
   "name": "维基阅读",
@@ -244,11 +269,6 @@
   "reason": "aging-failed",
   "evidence": "搜索无结果"
  },
- "https://m.ruochuwx.com": {
-  "name": "💊 若初",
-  "reason": "aging-failed",
-  "evidence": "搜索无结果"
- },
  "http://www.mxz.cc/qb": {
   "name": "梦想者",
   "reason": "aging-failed",
@@ -256,21 +276,6 @@
  },
  "http://hao8.net": {
   "name": "好吧小说",
-  "reason": "aging-failed",
-  "evidence": "搜索无结果"
- },
- "https://www.xs7.com": {
-  "name": "小说旗2",
-  "reason": "aging-failed",
-  "evidence": "搜索无结果"
- },
- "http://www.ttshu8.org": {
-  "name": "天天书吧",
-  "reason": "aging-failed",
-  "evidence": "搜索无结果"
- },
- "https://wap.cmread.com": {
-  "name": "💰 咪咕阅读",
   "reason": "aging-failed",
   "evidence": "搜索无结果"
  }
