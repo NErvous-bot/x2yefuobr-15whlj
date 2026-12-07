@@ -1,21 +1,23 @@
 {
- "generatedAt": 1796392727183,
- "runAt": "2026-12-04T13:58:47.183Z",
+ "generatedAt": 1796644805599,
+ "runAt": "2026-12-07T12:00:05.599Z",
  "oldRef": "HEAD",
- "baselineSha": "96a1c8e2be643cc980bf4ce2845411734e12c28f",
+ "baselineSha": "bf05a69db191582f2d9c86c559765cad879fac7a",
  "tier1": [
   {
-   "name": "精华书阁",
-   "url": "https://m.jhsssd.com/",
-   "traits": [],
+   "name": "🎃顶点小说🎃#8",
+   "url": "https://www.dingdian888.com#🎃",
+   "traits": [
+    "POST"
+   ],
    "oldNote": "三关全过",
    "newNote": "搜索无结果",
    "attempts": [
     {
-     "pass": false,
-     "kind": "fail",
-     "stage": "SEARCH_EMPTY",
-     "reason": "搜索无结果"
+     "pass": true,
+     "kind": "pass",
+     "stage": "PASS",
+     "reason": "三关全过"
     },
     {
      "pass": false,
@@ -36,95 +38,171 @@
      "reason": "搜索无结果"
     },
     {
-     "pass": false,
-     "kind": "fail",
-     "stage": "SEARCH_EMPTY",
-     "reason": "搜索无结果"
+     "pass": true,
+     "kind": "pass",
+     "stage": "PASS",
+     "reason": "三关全过"
     }
    ],
-   "verdict": "REAL_DEATH_CANDIDATE"
+   "verdict": "SUSPECT"
+  },
+  {
+   "name": "穿越小说",
+   "url": "http://www.kk169.net",
+   "traits": [],
+   "oldNote": "三关全过（第1本正文为空，换书后通过）",
+   "newNote": "搜索接口404",
+   "attempts": [
+    {
+     "pass": true,
+     "kind": "pass",
+     "stage": "PASS",
+     "reason": "三关全过"
+    },
+    {
+     "pass": true,
+     "kind": "pass",
+     "stage": "PASS",
+     "reason": "三关全过"
+    },
+    {
+     "pass": true,
+     "kind": "pass",
+     "stage": "PASS",
+     "reason": "三关全过"
+    },
+    {
+     "pass": true,
+     "kind": "pass",
+     "stage": "PASS",
+     "reason": "三关全过"
+    },
+    {
+     "pass": true,
+     "kind": "pass",
+     "stage": "PASS",
+     "reason": "三关全过"
+    }
+   ],
+   "verdict": "RECOVERED"
+  },
+  {
+   "name": "靠谱小说",
+   "url": "http://www.kptxt.com#🎃",
+   "traits": [
+    "GBK"
+   ],
+   "oldNote": "三关全过（第1本目录为空，换书后通过）",
+   "newNote": "正文不足200字（实得0）；另换 2 本仍失败",
+   "attempts": [
+    {
+     "pass": true,
+     "kind": "pass",
+     "stage": "CHAPTER_EMPTY",
+     "reason": "三关全过（第1本目录为空，换书后通过）"
+    },
+    {
+     "pass": true,
+     "kind": "pass",
+     "stage": "CHAPTER_EMPTY",
+     "reason": "三关全过（第1本目录为空，换书后通过）"
+    },
+    {
+     "pass": true,
+     "kind": "pass",
+     "stage": "OTHER",
+     "reason": "三关全过（第1本正文为空，换书后通过）"
+    },
+    {
+     "pass": true,
+     "kind": "pass",
+     "stage": "PASS",
+     "reason": "三关全过"
+    },
+    {
+     "pass": true,
+     "kind": "pass",
+     "stage": "PASS",
+     "reason": "三关全过"
+    }
+   ],
+   "verdict": "RECOVERED"
+  }
+ ],
+ "tier2": [],
+ "resolved": [
+  {
+   "name": "精华书阁",
+   "url": "https://m.jhsssd.com/",
+   "tier": 1,
+   "prevVerdict": "REAL_DEATH_CANDIDATE",
+   "state": "UNTESTABLE",
+   "evidence": {
+    "health": null,
+    "search": false,
+    "toc": false,
+    "content": false,
+    "chapters": 0,
+    "contentLen": 0,
+    "note": "IP受限(HTTP 403)",
+    "flapping": true,
+    "recent": [
+     "pass",
+     "pass",
+     "pass",
+     "fail"
+    ],
+    "checkedAt": 1796644075306
+   }
   },
   {
    "name": "🎃精华书阁🎃#3",
    "url": "https://wap.jhssd.com#🎃",
-   "traits": [],
-   "oldNote": "三关全过",
-   "newNote": "搜索无结果",
-   "attempts": [
-    {
-     "pass": false,
-     "kind": "fail",
-     "stage": "SEARCH_EMPTY",
-     "reason": "搜索无结果"
-    },
-    {
-     "pass": false,
-     "kind": "fail",
-     "stage": "SEARCH_EMPTY",
-     "reason": "搜索无结果"
-    },
-    {
-     "pass": false,
-     "kind": "fail",
-     "stage": "SEARCH_EMPTY",
-     "reason": "搜索无结果"
-    },
-    {
-     "pass": false,
-     "kind": "fail",
-     "stage": "SEARCH_EMPTY",
-     "reason": "搜索无结果"
-    },
-    {
-     "pass": false,
-     "kind": "fail",
-     "stage": "SEARCH_EMPTY",
-     "reason": "搜索无结果"
-    }
-   ],
-   "verdict": "REAL_DEATH_CANDIDATE"
+   "tier": 1,
+   "prevVerdict": "REAL_DEATH_CANDIDATE",
+   "state": "UNTESTABLE",
+   "evidence": {
+    "health": null,
+    "search": false,
+    "toc": false,
+    "content": false,
+    "chapters": 0,
+    "contentLen": 0,
+    "note": "IP受限(HTTP 403)",
+    "flapping": true,
+    "recent": [
+     "pass",
+     "pass",
+     "pass",
+     "fail"
+    ],
+    "checkedAt": 1796644075306
+   }
   },
   {
    "name": "笔尚小说",
    "url": "https://www.bsxiaoshuo.com",
-   "traits": [],
-   "oldNote": "三关全过",
-   "newNote": "搜索接口404",
-   "attempts": [
-    {
-     "pass": false,
-     "kind": "fail",
-     "stage": "HTTP_404",
-     "reason": "搜索接口404"
-    },
-    {
-     "pass": false,
-     "kind": "fail",
-     "stage": "HTTP_404",
-     "reason": "搜索接口404"
-    },
-    {
-     "pass": false,
-     "kind": "fail",
-     "stage": "HTTP_404",
-     "reason": "搜索接口404"
-    },
-    {
-     "pass": false,
-     "kind": "fail",
-     "stage": "HTTP_404",
-     "reason": "搜索接口404"
-    },
-    {
-     "pass": false,
-     "kind": "fail",
-     "stage": "HTTP_404",
-     "reason": "搜索接口404"
-    }
-   ],
-   "verdict": "REAL_DEATH_CANDIDATE"
+   "tier": 1,
+   "prevVerdict": "REAL_DEATH_CANDIDATE",
+   "state": "STILL_BROKEN",
+   "evidence": {
+    "health": 15,
+    "search": false,
+    "toc": false,
+    "content": false,
+    "chapters": 0,
+    "contentLen": 0,
+    "note": "搜索接口404",
+    "flapping": true,
+    "recent": [
+     "pass",
+     "pass",
+     "pass",
+     "fail",
+     "fail"
+    ],
+    "checkedAt": 1796644075306
+   }
   }
- ],
- "tier2": [],
- "resolved": []
+ ]
 }
