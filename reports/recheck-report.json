@@ -1,23 +1,29 @@
 {
- "generatedAt": 1796922816835,
- "runAt": "2026-12-10T17:13:36.835Z",
+ "generatedAt": 1797179221257,
+ "runAt": "2026-12-13T16:27:01.257Z",
  "oldRef": "HEAD",
- "baselineSha": "6890fce0f1ae03011fff66af52401742d50f05ef",
+ "baselineSha": "5e2b1c47ebad5187bd8395aeb2d6a3461ef52cca",
  "tier1": [
   {
-   "name": "墨坛文学",
-   "url": "http://www.22mt.net/",
+   "name": "🎃笔趣阁🎃#27",
+   "url": "https://www.biquge345.com#🎃",
    "traits": [
-    "js规则"
+    "POST"
    ],
    "oldNote": "三关全过",
    "newNote": "搜索无结果",
    "attempts": [
     {
-     "pass": false,
-     "kind": "fail",
-     "stage": "SEARCH_EMPTY",
-     "reason": "搜索无结果"
+     "pass": true,
+     "kind": "pass",
+     "stage": "PASS",
+     "reason": "三关全过"
+    },
+    {
+     "pass": true,
+     "kind": "pass",
+     "stage": "PASS",
+     "reason": "三关全过"
     },
     {
      "pass": false,
@@ -32,62 +38,31 @@
      "reason": "搜索无结果"
     },
     {
-     "pass": false,
-     "kind": "fail",
-     "stage": "SEARCH_EMPTY",
-     "reason": "搜索无结果"
-    },
-    {
-     "pass": false,
-     "kind": "fail",
-     "stage": "SEARCH_EMPTY",
-     "reason": "搜索无结果"
+     "pass": true,
+     "kind": "pass",
+     "stage": "PASS",
+     "reason": "三关全过"
     }
    ],
-   "verdict": "REAL_DEATH_CANDIDATE"
+   "verdict": "SUSPECT"
   }
  ],
  "tier2": [],
  "resolved": [
   {
-   "name": "🎃顶点小说🎃#8",
-   "url": "https://www.dingdian888.com#🎃",
+   "name": "墨坛文学",
+   "url": "http://www.22mt.net/",
    "tier": 1,
-   "prevVerdict": "SUSPECT",
-   "state": "RECOVERED",
-   "evidence": {
-    "health": 100,
-    "search": true,
-    "toc": true,
-    "content": true,
-    "chapters": 300,
-    "contentLen": 1343,
-    "note": "三关全过",
-    "flapping": true,
-    "recent": [
-     "pass",
-     "pass",
-     "pass",
-     "fail",
-     "pass"
-    ],
-    "checkedAt": 1796922056278
-   }
-  },
-  {
-   "name": "穿越小说",
-   "url": "http://www.kk169.net",
-   "tier": 1,
-   "prevVerdict": "RECOVERED",
+   "prevVerdict": "REAL_DEATH_CANDIDATE",
    "state": "STILL_BROKEN",
    "evidence": {
-    "health": 72,
-    "search": true,
-    "toc": true,
+    "health": 3,
+    "search": false,
+    "toc": false,
     "content": false,
-    "chapters": 1152,
+    "chapters": 0,
     "contentLen": 0,
-    "note": "正文页404",
+    "note": "搜索无结果",
     "flapping": true,
     "recent": [
      "pass",
@@ -96,32 +71,7 @@
      "fail",
      "fail"
     ],
-    "checkedAt": 1796922056278
-   }
-  },
-  {
-   "name": "靠谱小说",
-   "url": "http://www.kptxt.com#🎃",
-   "tier": 1,
-   "prevVerdict": "RECOVERED",
-   "state": "RECOVERED",
-   "evidence": {
-    "health": 88,
-    "search": true,
-    "toc": true,
-    "content": true,
-    "chapters": 887,
-    "contentLen": 5703,
-    "note": "三关全过（第1本目录为空，换书后通过）",
-    "flapping": true,
-    "recent": [
-     "pass",
-     "pass",
-     "pass",
-     "fail",
-     "pass"
-    ],
-    "checkedAt": 1796922056278
+    "checkedAt": 1797178390839
    }
   }
  ]
