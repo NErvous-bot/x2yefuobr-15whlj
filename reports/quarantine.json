@@ -1,10 +1,23 @@
 {
- "generatedAt": 1797179221310,
- "totalBefore": 665,
- "totalAfter": 665,
- "newThisRound": [],
+ "generatedAt": 1797420459520,
+ "totalBefore": 664,
+ "totalAfter": 661,
+ "newThisRound": [
+  {
+   "url": "https://www.txtxs101.com#🎃",
+   "name": "一百零一"
+  },
+  {
+   "url": "http://www.xiaoshuo588.com",
+   "name": "小说屋"
+  },
+  {
+   "url": "http://www.22mt.net/",
+   "name": "墨坛文学"
+  }
+ ],
  "releasedThisRound": [],
- "quarantineSize": 337,
- "stripped": 0,
- "changed": false
+ "quarantineSize": 340,
+ "stripped": 3,
+ "changed": true
 }

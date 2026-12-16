@@ -1,13 +1,13 @@
 {
- "https://newsmiss.lofter.com": {
-  "name": "乐乎文章（优）",
-  "reason": "probe-dead",
-  "evidence": "domain dead: https://newsmiss.lofter.com"
- },
  "http://m.yuzhaiwu520.org": {
   "name": "🚬 御宅屋③",
   "reason": "probe-dead",
   "evidence": "domain dead: http://m.yuzhaiwu520.org"
+ },
+ "https://www.blshuge.com": {
+  "name": "bl书阁🎃",
+  "reason": "manual-confirmed",
+  "evidence": "站点路由/页面错乱：搜索命中 /book/115717 后，详情页与章节页均返回另一本书的页面且无正文容器（TextContent 取不到内容），多本连续实测 CONTENT_EMPTY，属站点改版失效 @ 2026-12-16"
  },
  "https://www.18shuku.com": {
   "name": "🙈十八书库",
@@ -24,8 +24,8 @@
   "reason": "aging-failed",
   "evidence": "搜索无结果"
  },
- "https://www.99duxiaoshuo.com": {
-  "name": "九九读小说",
+ "https://www.soshuw.net": {
+  "name": "搜书网",
   "reason": "aging-failed",
   "evidence": "搜索接口404"
  },
@@ -166,6 +166,16 @@
  },
  "http://m.uuxsw8.cc": {
   "name": "☘️UU小说☘️",
+  "reason": "aging-failed",
+  "evidence": "搜索无结果"
+ },
+ "https://noc.syosetu.com/top/top": {
+  "name": "ノクターンノベルズ",
+  "reason": "aging-failed",
+  "evidence": "搜索无结果"
+ },
+ "https://mnlt.syosetu.com/top/top": {
+  "name": "ムーンライトノベルズ",
   "reason": "aging-failed",
   "evidence": "搜索无结果"
  },

@@ -3,27 +3,23 @@
 
 ━━ 迁移矩阵 ━━
   140  available->available
-    2  available->broken
     7  available->untestable
     1  broken->available
-    2  broken->broken
-    2  broken->untestable
-    6  untestable->available
-    1  untestable->removed
-  503  untestable->untestable
+    3  broken->broken
+    1  broken->removed
+    4  untestable->available
+    1  untestable->broken
+  507  untestable->untestable
 新增源 1
 
-━━ 一级复查：旧可用 → 确认坏 2 ━━
-  REAL_DEATH_CANDIDATE 1
-  FLAPPING 1
-  [REAL_DEATH_CANDIDATE 0/5] bl书阁🎃 | 阶段: CONTENT_EMPTY,CONTENT_EMPTY,CONTENT_EMPTY,CONTENT_EMPTY,CONTENT_EMPTY | 特征: POST
-  [FLAPPING 3/4] 吾看书 | 阶段: OTHER,CONTENT_EMPTY,OTHER,OTHER,CHAPTER_PARSE | 特征: POST+js规则
+━━ 一级复查：旧可用 → 确认坏 0 ━━
 
-━━ 二级复查：旧BL不可测 → 确认坏 0（保险丝模式：跳过实测） ━━
+━━ 二级复查：旧BL不可测 → 确认坏 1（保险丝模式：跳过实测） ━━
 
-━━ 往轮候选终态 1（基线 f699764） ━━
-  [RECOVERED] (T1 原SUSPECT) 🎃笔趣阁🎃#27 h=100 [三关全过] recent=pass/pass/pass/fail/pass flap=true
+━━ 往轮候选终态 2（基线 81fcf54） ━━
+  [REMOVED] (T1 原REAL_DEATH_CANDIDATE) bl书阁🎃
+  [RECOVERED] (T1 原FLAPPING) 吾看书 h=93 [三关全过（第1本正文为空，换书后通过）] recent=pass/pass/pass/fail/pass flap=true
 
 ━━ 保险丝判定 ━━
-BLOCKED：存在 1 个旧可用→稳定死亡，须人工定位 aging-test.js 或确认站点真死
+PASS：旧可用 → 确认坏 = 0
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

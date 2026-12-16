@@ -1,5 +1,5 @@
 {
- "generatedAt": 1797419062062,
+ "generatedAt": 1797420414086,
  "byUrl": {
   "https://www.kushuge.com": {
    "id": "shidahuilang-bak",
@@ -1181,11 +1181,6 @@
    "license": "GPL-3.0",
    "publicPublish": true
   },
-  "https://www.blshuge.com": {
-   "id": "aoaostar",
-   "license": "NONE",
-   "publicPublish": false
-  },
   "https://m.or7.net": {
    "id": "shidahuilang-bak",
    "license": "GPL-3.0",
@@ -1220,6 +1215,11 @@
    "id": "shidahuilang-bak",
    "license": "GPL-3.0",
    "publicPublish": true
+  },
+  "https://newsmiss.lofter.com": {
+   "id": "aoaostar",
+   "license": "NONE",
+   "publicPublish": false
   },
   "https://www.jjjjxsw.com": {
    "id": "shidahuilang-bak",
@@ -2587,5 +2587,5 @@
    "publicPublish": false
   }
  },
- "unlockedOverlap": 816
+ "unlockedOverlap": 820
 }
