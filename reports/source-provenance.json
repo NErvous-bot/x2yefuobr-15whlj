@@ -1,5 +1,5 @@
 {
- "generatedAt": 1797420414086,
+ "generatedAt": 1797428903334,
  "byUrl": {
   "https://www.kushuge.com": {
    "id": "shidahuilang-bak",
@@ -36,11 +36,6 @@
    "license": "GPL-3.0",
    "publicPublish": true
   },
-  "https://www.conglianhao.com": {
-   "id": "shidahuilang-bak",
-   "license": "GPL-3.0",
-   "publicPublish": true
-  },
   "http://www.aixiawx.com": {
    "id": "aoaostar",
    "license": "NONE",
@@ -60,11 +55,6 @@
    "id": "aoaostar",
    "license": "NONE",
    "publicPublish": false
-  },
-  "https://www.wxscs.com": {
-   "id": "shidahuilang-bak",
-   "license": "GPL-3.0",
-   "publicPublish": true
   },
   "https://fiction.fengduxiaoshuo.com": {
    "id": "aoaostar",
@@ -91,20 +81,25 @@
    "license": "NONE",
    "publicPublish": false
   },
-  "http://appi.kuwo.cn": {
-   "id": "aoaostar",
-   "license": "NONE",
-   "publicPublish": false
-  },
   "https://www.dbxsn.com": {
    "id": "shidahuilang-bak",
    "license": "GPL-3.0",
    "publicPublish": true
   },
+  "http://appi.kuwo.cn": {
+   "id": "aoaostar",
+   "license": "NONE",
+   "publicPublish": false
+  },
   "https://www.ihuaben.com": {
    "id": "aoaostar",
    "license": "NONE",
    "publicPublish": false
+  },
+  "https://www.conglianhao.com": {
+   "id": "shidahuilang-bak",
+   "license": "GPL-3.0",
+   "publicPublish": true
   },
   "http://www.swsk.org": {
    "id": "shidahuilang-bak",
@@ -121,15 +116,10 @@
    "license": "NONE",
    "publicPublish": false
   },
-  "http://wap.qiqixs.info": {
+  "https://www.wxscs.com": {
    "id": "shidahuilang-bak",
    "license": "GPL-3.0",
    "publicPublish": true
-  },
-  "https://luoxiadushu.com": {
-   "id": "tickmao",
-   "license": "NONE",
-   "publicPublish": false
   },
   "https://www.kxwx.org": {
    "id": "shidahuilang-bak",
@@ -151,6 +141,11 @@
    "license": "GPL-3.0",
    "publicPublish": true
   },
+  "http://wap.qiqixs.info": {
+   "id": "shidahuilang-bak",
+   "license": "GPL-3.0",
+   "publicPublish": true
+  },
   "https://sma.yueyouxs.com": {
    "id": "aoaostar",
    "license": "NONE",
@@ -165,6 +160,11 @@
    "id": "shidahuilang-bak",
    "license": "GPL-3.0",
    "publicPublish": true
+  },
+  "https://luoxiadushu.com": {
+   "id": "tickmao",
+   "license": "NONE",
+   "publicPublish": false
   },
   "https://www.xiangtxsw.com": {
    "id": "aoaostar",
@@ -221,11 +221,6 @@
    "license": "NONE",
    "publicPublish": false
   },
-  "https://www.dingdian888.com": {
-   "id": "tickmao",
-   "license": "NONE",
-   "publicPublish": false
-  },
   "http://www.oneceng.com": {
    "id": "shidahuilang-bak",
    "license": "GPL-3.0",
@@ -233,6 +228,11 @@
   },
   "http://www.tzy2.com": {
    "id": "aoaostar",
+   "license": "NONE",
+   "publicPublish": false
+  },
+  "https://www.dingdian888.com": {
+   "id": "tickmao",
    "license": "NONE",
    "publicPublish": false
   },
@@ -247,6 +247,11 @@
    "publicPublish": false
   },
   "https://jpxs123.cc": {
+   "id": "aoaostar",
+   "license": "NONE",
+   "publicPublish": false
+  },
+  "https://www.duokan.com": {
    "id": "aoaostar",
    "license": "NONE",
    "publicPublish": false
@@ -285,11 +290,6 @@
    "id": "shidahuilang-bak",
    "license": "GPL-3.0",
    "publicPublish": true
-  },
-  "https://www.duokan.com": {
-   "id": "aoaostar",
-   "license": "NONE",
-   "publicPublish": false
   },
   "http://www.pinshulou.com": {
    "id": "shidahuilang-bak",
@@ -1132,11 +1132,6 @@
    "publicPublish": true
   },
   "http://nav.jijia-co.com": {
-   "id": "shidahuilang-bak",
-   "license": "GPL-3.0",
-   "publicPublish": true
-  },
-  "http://www.22mt.net": {
    "id": "shidahuilang-bak",
    "license": "GPL-3.0",
    "publicPublish": true

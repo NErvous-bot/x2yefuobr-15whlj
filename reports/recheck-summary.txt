@@ -2,23 +2,20 @@
 旧报告 HEAD vs 新报告（只读复查，未修改任何书源）
 
 ━━ 迁移矩阵 ━━
-  140  available->available
-    7  available->untestable
-    1  broken->available
-    3  broken->broken
-    1  broken->removed
-    4  untestable->available
-    1  untestable->broken
-  507  untestable->untestable
-新增源 1
+  136  available->available
+    9  available->untestable
+    3  broken->removed
+    1  broken->untestable
+    8  untestable->available
+    3  untestable->broken
+  504  untestable->untestable
+新增源 0
 
 ━━ 一级复查：旧可用 → 确认坏 0 ━━
 
-━━ 二级复查：旧BL不可测 → 确认坏 1（保险丝模式：跳过实测） ━━
+━━ 二级复查：旧BL不可测 → 确认坏 0（保险丝模式：跳过实测） ━━
 
-━━ 往轮候选终态 2（基线 81fcf54） ━━
-  [REMOVED] (T1 原REAL_DEATH_CANDIDATE) bl书阁🎃
-  [RECOVERED] (T1 原FLAPPING) 吾看书 h=93 [三关全过（第1本正文为空，换书后通过）] recent=pass/pass/pass/fail/pass flap=true
+━━ 往轮候选终态 0（基线 175e36e） ━━
 
 ━━ 保险丝判定 ━━
 PASS：旧可用 → 确认坏 = 0

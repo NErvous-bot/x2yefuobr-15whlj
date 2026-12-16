@@ -4,11 +4,6 @@
   "reason": "probe-dead",
   "evidence": "domain dead: http://m.yuzhaiwu520.org"
  },
- "https://www.blshuge.com": {
-  "name": "bl书阁🎃",
-  "reason": "manual-confirmed",
-  "evidence": "站点路由/页面错乱：搜索命中 /book/115717 后，详情页与章节页均返回另一本书的页面且无正文容器（TextContent 取不到内容），多本连续实测 CONTENT_EMPTY，属站点改版失效 @ 2026-12-16"
- },
  "https://www.18shuku.com": {
   "name": "🙈十八书库",
   "reason": "manual-confirmed",
@@ -19,10 +14,20 @@
   "reason": "aging-failed",
   "evidence": "搜索接口404"
  },
+ "https://www.txtxs101.com": {
+  "name": "一百零一",
+  "reason": "aging-failed",
+  "evidence": "搜索接口404"
+ },
  "https://www.qimao.com": {
   "name": "七猫小说",
   "reason": "aging-failed",
   "evidence": "搜索无结果"
+ },
+ "https://www.99duxiaoshuo.com": {
+  "name": "九九读小说",
+  "reason": "aging-failed",
+  "evidence": "搜索接口404"
  },
  "https://www.soshuw.net": {
   "name": "搜书网",
@@ -149,6 +154,11 @@
   "reason": "aging-failed",
   "evidence": "搜索无结果"
  },
+ "http://www.xiaoshuo588.com": {
+  "name": "小说屋",
+  "reason": "aging-failed",
+  "evidence": "搜索接口404"
+ },
  "https://www.liyuxiang.cc": {
   "name": "🔥 鲤鱼乡①",
   "reason": "aging-failed",
@@ -224,23 +234,13 @@
   "reason": "aging-failed",
   "evidence": "搜索接口404"
  },
- "http://www.38xs.net": {
-  "name": "🔖三八小说网",
-  "reason": "aging-failed",
-  "evidence": "目录为空"
- },
  "http://www.8kbook.com": {
   "name": "🔖八块小说网",
   "reason": "aging-failed",
-  "evidence": "目录为空"
+  "evidence": "正文不足200字（实得0）"
  },
  "http://hao8.net": {
   "name": "好吧小说",
-  "reason": "aging-failed",
-  "evidence": "搜索无结果"
- },
- "https://www.xs7.com": {
-  "name": "小说旗2",
   "reason": "aging-failed",
   "evidence": "搜索无结果"
  }

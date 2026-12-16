@@ -1,43 +1,9 @@
 {
- "generatedAt": 1797420459452,
- "runAt": "2026-12-16T11:27:39.452Z",
+ "generatedAt": 1797429001242,
+ "runAt": "2026-12-16T13:50:01.242Z",
  "oldRef": "HEAD",
- "baselineSha": "81fcf543e102f887858423388c93b8f2ca4f9b4b",
+ "baselineSha": "175e36edb7edc154357f6dc612a6d867cc204dfc",
  "tier1": [],
  "tier2": [],
- "resolved": [
-  {
-   "name": "bl书阁🎃",
-   "url": "https://www.blshuge.com#🎃",
-   "tier": 1,
-   "prevVerdict": "REAL_DEATH_CANDIDATE",
-   "state": "REMOVED",
-   "evidence": null
-  },
-  {
-   "name": "吾看书",
-   "url": "https://www.wukanshu.cc",
-   "tier": 1,
-   "prevVerdict": "FLAPPING",
-   "state": "RECOVERED",
-   "evidence": {
-    "health": 93,
-    "search": true,
-    "toc": true,
-    "content": true,
-    "chapters": 24,
-    "contentLen": 747,
-    "note": "三关全过（第1本正文为空，换书后通过）",
-    "flapping": true,
-    "recent": [
-     "pass",
-     "pass",
-     "pass",
-     "fail",
-     "pass"
-    ],
-    "checkedAt": 1797419801967
-   }
-  }
- ]
+ "resolved": []
 }
