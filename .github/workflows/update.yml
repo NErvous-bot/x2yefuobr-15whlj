@@ -183,6 +183,8 @@ jobs:
                 ipBlocked: typeof r.ipBlocked === 'boolean' ? r.ipBlocked : false,
                 deepLimited: typeof r.deepLimited === 'boolean' ? r.deepLimited : false,
                 deepNote: str(r.deepNote === undefined ? '' : r.deepNote,'deepNote'),
+                // 2026-12-16：正文质量标注（数组），score.js 降权依据。
+                contentQuality: Array.isArray(r.contentQuality) ? r.contentQuality.filter((x) => typeof x === 'string') : [],
               };
             }
 

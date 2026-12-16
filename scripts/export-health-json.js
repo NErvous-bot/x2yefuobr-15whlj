@@ -176,6 +176,8 @@ function main() {
             ipBlocked: v.ipBlocked === true,
             deepLimited: v.deepLimited === true,
             deepNote: safeString(v.deepNote === undefined ? '' : v.deepNote, 24),
+            // 2026-12-16：正文质量四类标注，score.js 降权依据。
+            contentQuality: Array.isArray(v.contentQuality) ? v.contentQuality.map((x) => safeString(x, 16)).filter(Boolean) : [],
         });
     }
 

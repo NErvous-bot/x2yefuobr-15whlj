@@ -453,6 +453,30 @@ test('不可测池区分：曾有 pass→120，从未验证→90（且均低于�
     assert.ok(grade(v2).weight < 150, 'untestable 必须低于 backup 下界 150');
 });
 
+// 9b. 正文质量降权（2026-12-16）：三关全过但正文「试读墙/需登录/半截/塞引流广告」→ 只降不判死
+test('正文质量干净 → 不扣分', () => {
+    const v = { health: 85, search: true, toc: true, content: true, chapters: 300, contentLen: 5000, recent: ['pass','pass','pass','pass','pass'], contentQuality: [] };
+    const g = grade(v);
+    assert.strictEqual(g.layer, 'core', '干净正文应进 core');
+    assert.strictEqual(g.weight, 700, '干净满分 weight=700');
+});
+test('正文含试读墙+半截+引流 → 降档到 backup，不判死', () => {
+    const v = { health: 85, search: true, toc: true, content: true, chapters: 300, contentLen: 5000, recent: ['pass','pass','pass','pass','pass'], contentQuality: ['paywall','truncated','ad'] };
+    const g = grade(v);
+    assert.notStrictEqual(g.layer, 'dead', '质量差但正文可达，不应判死');
+    assert.notStrictEqual(g.weight, 5, 'weight 不应是 5');
+    assert.strictEqual(g.layer, 'backup', '扣分后应降到 backup');
+    assert.ok(g.weight < 300, '扣分后 weight 应低于 core/stable 上界');
+    assert.ok(String(g.usableWhy || '').includes('试读墙'), 'usableWhy 应记录扣分依据');
+});
+test('正文需登录 → 降档，不判死', () => {
+    const v = { health: 85, search: true, toc: true, content: true, chapters: 300, contentLen: 5000, recent: ['pass','pass','pass','pass','pass'], contentQuality: ['login'] };
+    const g = grade(v);
+    assert.notStrictEqual(g.layer, 'dead', '需登录不判死');
+    assert.strictEqual(g.layer, 'stable', 'login 单项扣 12 → 88 分，应 stable');
+    assert.ok(String(g.usableWhy || '').includes('需登录'), 'usableWhy 应记录 login');
+});
+
 // ============================================================
 // 10. rules.js 误伤校验无正则 lastIndex 漏计
 // ============================================================

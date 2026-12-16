@@ -300,6 +300,13 @@ function grade(v) {
     else if (chaptersSeen > 0 && chaptersSeen < 50) { usable -= 8; usableNotes.push('目录仅' + chaptersSeen + '章'); }
     if (contentLenSeen > 0 && contentLenSeen < 300) { usable -= 15; usableNotes.push('正文仅' + contentLenSeen + '字符'); }
     else if (contentLenSeen > 0 && contentLenSeen < 1000) { usable -= 5; usableNotes.push('正文偏短'); }
+    // 正文质量降权（2026-12-16）：正文拿到了，但「试读墙/需登录/半截/塞引流广告」。
+    // 只降不判死 —— 手机端有净化规则 + 换源能力，可能仍能读，只是不配排前面。
+    const cq = Array.isArray(v.contentQuality) ? v.contentQuality : [];
+    if (cq.indexOf('paywall') >= 0) { usable -= 12; usableNotes.push('试读墙'); }
+    if (cq.indexOf('login') >= 0) { usable -= 12; usableNotes.push('需登录'); }
+    if (cq.indexOf('truncated') >= 0) { usable -= 8; usableNotes.push('正文半截'); }
+    if (cq.indexOf('ad') >= 0) { usable -= 6; usableNotes.push('引流广告'); }
 
     const score = Math.max(0, Math.min(100, base + stab + streak + usable));
     if (consFail >= 3) return { score, layer: 'watch', weight: 30 };

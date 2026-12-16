@@ -126,7 +126,9 @@ test('导出产物包含 score.js 依赖的全部字段', () => {
     for (const k of ['ipBlocked', 'deepLimited', 'deepNote']) {
         assert.ok(Object.prototype.hasOwnProperty.call(row, k), '导出缺少分档字段: ' + k);
     }
-    assert.equal(Object.keys(row).length, 19, '字段数应为 19（16 + ipBlocked/deepLimited/deepNote）');
+    // 2026-12-16 新增：正文质量标注（数组，四类：试读墙/需登录/半截/引流广告）
+    assert.ok(Array.isArray(row.contentQuality), '导出缺少正文质量字段: contentQuality');
+    assert.equal(Object.keys(row).length, 20, '字段数应为 20（17 + ipBlocked/deepLimited/deepNote + contentQuality）');
 });
 
 test('导出→导入往返后，评分基础分与原始报告一致', () => {

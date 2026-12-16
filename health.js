@@ -114,6 +114,9 @@ function scoreOf(r, g, ms) {
             // 不判死（手机端可能仍能读），只作为降权依据。
             deepLimited: r.deepLimited === true,
             deepNote: r.deepNote ? String(r.deepNote).slice(0, 24) : '',
+            // contentQuality：第③关正文的干净度标注（试读墙/需登录/半截/引流广告），
+            // 只降权不判死，score.js 据此下调 weight（见 aging-test.js contentQualityOf）。
+            contentQuality: Array.isArray(r.contentQuality) ? r.contentQuality : [],
             // 第④关：发现页能力。null=没测（三关没过或没配 exploreUrl）
             explore, exploreNote: explore === false ? String(r.exploreReason || '').slice(0, 24) : ''
         };

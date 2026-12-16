@@ -516,6 +516,24 @@ const DYN = /<js>|@js:|\$\.|[^@]\$\[/i; // 动态规则（js/JSONPath）不进 H
 // 付费墙 / 试读墙 / 防盗链的特征（2026-10-31，纵深采样后补）
 // 只用于「后段章节抽样」的标注，不参与判死；命中就说明这一章是墙不是正文。
 const PAYWALL_RE = /本章未完|请付费|需付费|VIP章节|会员专享|登录后阅读|订阅后|解锁本章|充值|购买本章|试读结束|加入书架后|扫码关注|公众号|未完待续.{0,4}点击|第\s*[（(]?\s*\d+\s*\/\s*\d|下一页继续|付费阅读/;
+
+// 正文质量标注（2026-12-16）：第③关拿到正文后，在「长度」之上再加「干净度」。
+// 用户换源痛点：目录有、正文半截/要登录/塞满「本章由XX网提供」类引流。
+// 只标注不判死（手机端有净化规则+换源能力，可能仍能读），给 score.js 降权依据。
+// 返回字符串数组（可为空=干净）；paywall/login 互斥，truncated/ad 可叠加。
+function contentQualityOf(txt) {
+    if (!txt) return [];
+    const flags = [];
+    // 付费墙：充值/购买/订阅/解锁 —— 试读后的收费墙（不含「登录」）
+    if (/请付费|需付费|VIP章节|订阅后|解锁本章|充值|购买本章|付费阅读|收费章节|试读结束|会员专享/.test(txt)) flags.push('paywall');
+    // 登录墙：需登录才能读全文（不一定是付费）
+    else if (/登录后阅读|请登录|登录才能|登录即可|登录阅读|注册登录|扫码关注|验证码/.test(txt)) flags.push('login');
+    // 半截：正文被截断/需翻页加载/试读预览
+    if (/本章未完|未完待续|下一页(?:继续|阅读)?|点击(?:加载|下一)|加载更多|试读|预览|(?:查看|阅读)(?:全文|剩余)|继续阅读|剩余.{0,6}(?:字|章)/.test(txt)) flags.push('truncated');
+    // 引流广告：来源标注/转载/社群引流/裸链接
+    if (/本章由|本书由|小说由|内容来源|来源[:：]|首发于|转载|微信公众号|加群|QQ群|微信号|https?:\/\/|www\./.test(txt)) flags.push('ad');
+    return flags;
+}
 // 常见 HTML 标签白名单：裸标签 token（如 h4@a@href 里的 h4/a）必须命中，否则整条规则视为不可测
 const TAGS = new Set(('a abbr article aside b bdi blockquote body br button caption center cite code col dd del details dfn div dl dt em fieldset figcaption figure font footer form h1 h2 h3 h4 h5 h6 head header hr html i iframe img input ins kbd label legend li main mark nav ol optgroup option p pre q rt ruby s section select small source span strong style sub summary sup table tbody td textarea tfoot th thead time tr track tt u ul video wbr').split(' '));
 
@@ -1178,7 +1196,7 @@ async function checkExplore(s) {
 
 /* ---------- 三关实测主流程 ---------- */
 async function checkSource(s, opts = {}) {
-    const res = { usable: false, reason: '', chapters: 0, contentLen: 0, activity: '未知' };
+    const res = { usable: false, reason: '', chapters: 0, contentLen: 0, activity: '未知', contentQuality: [] };
     try {
         const base = originOf(s.bookSourceUrl);
         if (!base) { res.usable = 'skip'; res.reason = '无效URL'; return res; }
@@ -1420,6 +1438,7 @@ async function checkSource(s, opts = {}) {
             return res;
         }
         res.contentLen = txt.length;
+        res.contentQuality = contentQualityOf(txt);
         res.usable = true;
         res.reason = '三关全过';
         res.activity = activityOf(toText(bp.text) + '\n' + toText(tp.text));
