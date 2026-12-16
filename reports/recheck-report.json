@@ -1,77 +1,120 @@
 {
- "generatedAt": 1797179221257,
- "runAt": "2026-12-13T16:27:01.257Z",
+ "generatedAt": 1797419159120,
+ "runAt": "2026-12-16T11:05:59.120Z",
  "oldRef": "HEAD",
- "baselineSha": "5e2b1c47ebad5187bd8395aeb2d6a3461ef52cca",
+ "baselineSha": "f6997643be9ddd9728ecd420eb4c5270b5a1a303",
  "tier1": [
   {
-   "name": "🎃笔趣阁🎃#27",
-   "url": "https://www.biquge345.com#🎃",
+   "name": "bl书阁🎃",
+   "url": "https://www.blshuge.com#🎃",
    "traits": [
     "POST"
    ],
    "oldNote": "三关全过",
-   "newNote": "搜索无结果",
+   "newNote": "正文不足200字（实得0）；另换 2 本仍失败",
+   "attempts": [
+    {
+     "pass": false,
+     "kind": "fail",
+     "stage": "CONTENT_EMPTY",
+     "reason": "正文不足200字（实得0）；另换 2 本仍失败"
+    },
+    {
+     "pass": false,
+     "kind": "fail",
+     "stage": "CONTENT_EMPTY",
+     "reason": "正文不足200字（实得0）；另换 2 本仍失败"
+    },
+    {
+     "pass": false,
+     "kind": "fail",
+     "stage": "CONTENT_EMPTY",
+     "reason": "正文不足200字（实得0）；另换 2 本仍失败"
+    },
+    {
+     "pass": false,
+     "kind": "fail",
+     "stage": "CONTENT_EMPTY",
+     "reason": "正文不足200字（实得0）；另换 2 本仍失败"
+    },
+    {
+     "pass": false,
+     "kind": "fail",
+     "stage": "CONTENT_EMPTY",
+     "reason": "正文不足200字（实得0）；另换 2 本仍失败"
+    }
+   ],
+   "verdict": "REAL_DEATH_CANDIDATE"
+  },
+  {
+   "name": "吾看书",
+   "url": "https://www.wukanshu.cc",
+   "traits": [
+    "POST",
+    "js规则"
+   ],
+   "oldNote": "三关全过（第1本正文为空，换书后通过）",
+   "newNote": "正文不足200字（实得199）；另换 2 本仍失败",
    "attempts": [
     {
      "pass": true,
      "kind": "pass",
-     "stage": "PASS",
-     "reason": "三关全过"
-    },
-    {
-     "pass": true,
-     "kind": "pass",
-     "stage": "PASS",
-     "reason": "三关全过"
+     "stage": "OTHER",
+     "reason": "三关全过（第1本正文为空，换书后通过）"
     },
     {
      "pass": false,
      "kind": "fail",
-     "stage": "SEARCH_EMPTY",
-     "reason": "搜索无结果"
-    },
-    {
-     "pass": false,
-     "kind": "fail",
-     "stage": "SEARCH_EMPTY",
-     "reason": "搜索无结果"
+     "stage": "CONTENT_EMPTY",
+     "reason": "正文不足200字（实得199）；另换 2 本仍失败"
     },
     {
      "pass": true,
      "kind": "pass",
-     "stage": "PASS",
-     "reason": "三关全过"
+     "stage": "OTHER",
+     "reason": "三关全过（第1本正文为空，换书后通过）"
+    },
+    {
+     "pass": true,
+     "kind": "pass",
+     "stage": "OTHER",
+     "reason": "三关全过（第1本正文为空，换书后通过）"
+    },
+    {
+     "pass": false,
+     "kind": "skip",
+     "stage": "CHAPTER_PARSE",
+     "reason": "chapterList规则不可测"
     }
    ],
-   "verdict": "SUSPECT"
+   "verdict": "FLAPPING"
   }
  ],
  "tier2": [],
  "resolved": [
   {
-   "name": "墨坛文学",
-   "url": "http://www.22mt.net/",
+   "name": "🎃笔趣阁🎃#27",
+   "url": "https://www.biquge345.com#🎃",
    "tier": 1,
-   "prevVerdict": "REAL_DEATH_CANDIDATE",
-   "state": "STILL_BROKEN",
+   "prevVerdict": "SUSPECT",
+   "state": "RECOVERED",
    "evidence": {
-    "health": 3,
-    "search": false,
-    "toc": false,
-    "content": false,
-    "chapters": 0,
-    "contentLen": 0,
-    "note": "搜索无结果",
+    "health": 100,
+    "search": true,
+    "toc": true,
+    "content": true,
+    "chapters": 146,
+    "contentLen": 4187,
+    "note": "三关全过",
     "flapping": true,
     "recent": [
      "pass",
      "pass",
      "pass",
      "fail",
-     "fail"
+     "pass"
     ],
-    "checkedAt": 1797178390839
+    "checkedAt": 1797418523469
    }
   }
  ]

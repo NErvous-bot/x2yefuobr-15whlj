@@ -2,26 +2,28 @@
 旧报告 HEAD vs 新报告（只读复查，未修改任何书源）
 
 ━━ 迁移矩阵 ━━
-  134  available->available
-    1  available->broken
-   12  available->untestable
+  140  available->available
+    2  available->broken
+    7  available->untestable
     1  broken->available
-    1  broken->broken
-    2  broken->removed
-   14  untestable->available
-    2  untestable->broken
-  497  untestable->untestable
-新增源 2
+    2  broken->broken
+    2  broken->untestable
+    6  untestable->available
+    1  untestable->removed
+  503  untestable->untestable
+新增源 1
 
-━━ 一级复查：旧可用 → 确认坏 1 ━━
-  SUSPECT 1
-  [SUSPECT 3/5] 🎃笔趣阁🎃#27 | 阶段: PASS,PASS,SEARCH_EMPTY,SEARCH_EMPTY,PASS | 特征: POST
+━━ 一级复查：旧可用 → 确认坏 2 ━━
+  REAL_DEATH_CANDIDATE 1
+  FLAPPING 1
+  [REAL_DEATH_CANDIDATE 0/5] bl书阁🎃 | 阶段: CONTENT_EMPTY,CONTENT_EMPTY,CONTENT_EMPTY,CONTENT_EMPTY,CONTENT_EMPTY | 特征: POST
+  [FLAPPING 3/4] 吾看书 | 阶段: OTHER,CONTENT_EMPTY,OTHER,OTHER,CHAPTER_PARSE | 特征: POST+js规则
 
 ━━ 二级复查：旧BL不可测 → 确认坏 0（保险丝模式：跳过实测） ━━
 
-━━ 往轮候选终态 1（基线 5e2b1c4） ━━
-  [STILL_BROKEN] (T1 原REAL_DEATH_CANDIDATE) 墨坛文学 h=3 [搜索无结果] recent=pass/pass/pass/fail/fail flap=true
+━━ 往轮候选终态 1（基线 f699764） ━━
+  [RECOVERED] (T1 原SUSPECT) 🎃笔趣阁🎃#27 h=100 [三关全过] recent=pass/pass/pass/fail/pass flap=true
 
 ━━ 保险丝判定 ━━
-PASS：旧可用 → 确认坏 = 1（均属抖动/疑似误判，禁止删除即可）
+BLOCKED：存在 1 个旧可用→稳定死亡，须人工定位 aging-test.js 或确认站点真死
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

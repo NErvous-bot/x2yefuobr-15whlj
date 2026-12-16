@@ -1,8 +1,8 @@
 {
- "https://www.soshuw.net": {
-  "name": "搜书网",
+ "https://newsmiss.lofter.com": {
+  "name": "乐乎文章（优）",
   "reason": "probe-dead",
-  "evidence": "domain dead: https://www.soshuw.net"
+  "evidence": "domain dead: https://newsmiss.lofter.com"
  },
  "http://m.yuzhaiwu520.org": {
   "name": "🚬 御宅屋③",
@@ -48,6 +48,11 @@
   "name": "躺着看小说",
   "reason": "aging-failed",
   "evidence": "正文不足200字（实得0）；另换 2 本仍失败"
+ },
+ "https://m.beifanghongrui.com": {
+  "name": "欻书网",
+  "reason": "aging-failed",
+  "evidence": "搜索接口404"
  },
  "https://fu44.pw": {
   "name": "逆鳞小说",
@@ -164,16 +169,6 @@
   "reason": "aging-failed",
   "evidence": "搜索无结果"
  },
- "https://noc.syosetu.com/top/top": {
-  "name": "ノクターンノベルズ",
-  "reason": "aging-failed",
-  "evidence": "搜索无结果"
- },
- "https://mnlt.syosetu.com/top/top": {
-  "name": "ムーンライトノベルズ",
-  "reason": "aging-failed",
-  "evidence": "搜索无结果"
- },
  "http://www.diyibanzhu.buzz": {
   "name": "第一版主网👿",
   "reason": "aging-failed",
@@ -218,6 +213,16 @@
   "name": "🔴新欲望社[分页]",
   "reason": "aging-failed",
   "evidence": "搜索接口404"
+ },
+ "http://www.38xs.net": {
+  "name": "🔖三八小说网",
+  "reason": "aging-failed",
+  "evidence": "目录为空"
+ },
+ "http://www.8kbook.com": {
+  "name": "🔖八块小说网",
+  "reason": "aging-failed",
+  "evidence": "目录为空"
  },
  "http://hao8.net": {
   "name": "好吧小说",
