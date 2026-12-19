@@ -1,9 +1,94 @@
 {
- "generatedAt": 1797429001242,
- "runAt": "2026-12-16T13:50:01.242Z",
+ "generatedAt": 1797668323579,
+ "runAt": "2026-12-19T08:18:43.579Z",
  "oldRef": "HEAD",
- "baselineSha": "175e36edb7edc154357f6dc612a6d867cc204dfc",
- "tier1": [],
+ "baselineSha": "6741e366a9eb2ba048d7c71d9f0dea2d6155e412",
+ "tier1": [
+  {
+   "name": "🎃顶点小说🎃#8",
+   "url": "https://www.dingdian888.com#🎃",
+   "traits": [
+    "POST"
+   ],
+   "oldNote": "三关全过",
+   "newNote": "搜索无结果",
+   "attempts": [
+    {
+     "pass": true,
+     "kind": "pass",
+     "stage": "PASS",
+     "reason": "三关全过"
+    },
+    {
+     "pass": false,
+     "kind": "fail",
+     "stage": "SEARCH_EMPTY",
+     "reason": "搜索无结果"
+    },
+    {
+     "pass": true,
+     "kind": "pass",
+     "stage": "PASS",
+     "reason": "三关全过"
+    },
+    {
+     "pass": false,
+     "kind": "fail",
+     "stage": "SEARCH_EMPTY",
+     "reason": "搜索无结果"
+    },
+    {
+     "pass": true,
+     "kind": "pass",
+     "stage": "PASS",
+     "reason": "三关全过"
+    }
+   ],
+   "verdict": "SUSPECT"
+  },
+  {
+   "name": "优品文档（导+）",
+   "url": "https://www.ypppt.com/",
+   "traits": [
+    "js规则"
+   ],
+   "oldNote": "三关全过",
+   "newNote": "正文页404",
+   "attempts": [
+    {
+     "pass": true,
+     "kind": "pass",
+     "stage": "PASS",
+     "reason": "三关全过"
+    },
+    {
+     "pass": true,
+     "kind": "pass",
+     "stage": "PASS",
+     "reason": "三关全过"
+    },
+    {
+     "pass": true,
+     "kind": "pass",
+     "stage": "PASS",
+     "reason": "三关全过"
+    },
+    {
+     "pass": true,
+     "kind": "pass",
+     "stage": "PASS",
+     "reason": "三关全过"
+    },
+    {
+     "pass": true,
+     "kind": "pass",
+     "stage": "PASS",
+     "reason": "三关全过"
+    }
+   ],
+   "verdict": "RECOVERED"
+  }
+ ],
  "tier2": [],
  "resolved": []
 }

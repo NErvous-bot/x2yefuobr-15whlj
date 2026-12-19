@@ -1,19 +1,10 @@
 {
- "generatedAt": 1797429001301,
- "totalBefore": 661,
- "totalAfter": 659,
- "newThisRound": [
-  {
-   "url": "https://m.x700txt.com/",
-   "name": "七百小说（优+）"
-  },
-  {
-   "url": "https://www.xqiushubang.com#🎃",
-   "name": "求书帮"
-  }
- ],
+ "generatedAt": 1797668323649,
+ "totalBefore": 660,
+ "totalAfter": 660,
+ "newThisRound": [],
  "releasedThisRound": [],
  "quarantineSize": 342,
- "stripped": 2,
- "changed": true
+ "stripped": 0,
+ "changed": false
 }
