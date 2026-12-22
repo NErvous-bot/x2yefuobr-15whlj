@@ -10,5 +10,11 @@
     "name": "bl书阁🎃",
     "reason": "站点路由/页面错乱：搜索命中 /book/115717 后，详情页与章节页均返回另一本书的页面且无正文容器（TextContent 取不到内容），多本连续实测 CONTENT_EMPTY，属站点改版失效",
     "confirmedAt": "2026-12-16"
+  },
+  {
+    "url": "https://www.sudugu.org",
+    "name": "速读谷",
+    "reason": "站点已搬家至 sudugu520.com，旧域名身份键退场；新源已以 https://www.sudugu520.com 重新入列（2026-12-22 三关实测通过，999章）。登记此条防止上游旧源被重新带回。",
+    "confirmedAt": "2026-12-22"
   }
 ]
