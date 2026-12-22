@@ -296,6 +296,30 @@ function variants(o) {
         console.log('上游合并更新 ' + merged + ' 个源');
     }
 
+    // 1.5) 人工修复登记：source-repairs.json（AI/人工分诊后确认的修复，2026-12-22 引入）
+    //      action=add   身份键不在库里时整源补入（如域名搬家后的新身份键）
+    //      action=patch 按身份键覆盖指定字段（如搜索模板改版只重写 ruleSearch）
+    //      放在上游合并之后，避免修复被上游旧规则覆盖；patch 须带 lastUpdateTime。
+    try {
+        if (fs.existsSync('source-repairs.json')) {
+            const repairs = JSON.parse(fs.readFileSync('source-repairs.json', 'utf8'));
+            let applied = 0;
+            for (const r of (Array.isArray(repairs) ? repairs : [])) {
+                if (r.action === 'add' && r.source && r.source.bookSourceUrl) {
+                    const k = norm(r.source.bookSourceUrl);
+                    if (k && !list.some(s => norm(s.bookSourceUrl) === k)) { list.push(r.source); applied++; }
+                } else if (r.action === 'patch' && r.bookSourceUrl && r.patch) {
+                    const k = norm(r.bookSourceUrl);
+                    const t = list.find(s => norm(s.bookSourceUrl) === k);
+                    if (t) { Object.assign(t, r.patch); applied++; }
+                }
+            }
+            if (applied) console.log('人工修复登记应用 ' + applied + ' 条（source-repairs.json）');
+        }
+    } catch (e) {
+        console.log('⚠️ source-repairs.json 读取失败，跳过: ' + e.message);
+    }
+
     // 2) 域名探测
     const origins = [...new Set(list.map(s => originOf(s.bookSourceUrl)).filter(Boolean))];
     console.log('探测 ' + origins.length + ' 个域名...');
