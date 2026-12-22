@@ -459,7 +459,10 @@ function innerAll(html, type, name) {
             return !!(cv && nameRe.test(cv));
         });
     } else {
-        const nameRe = new RegExp('(?<![\\w-])' + esc(name) + '(?![\\w-])');
+        // 多词 class（class.clearfix chapter-list）：class 属性须同时含每个词（顺序不限）
+        const words = type === 'class' ? String(name).trim().split(/\s+/) : [name];
+        const wordRes = words.map(w => new RegExp('(?<![\\w-])' + esc(w) + '(?![\\w-])'));
+        const nameRe = { test: (v) => wordRes.every(r => r.test(v)) };
         const re = /<(\w+)([^>]*)>/g;
         let m;
         while ((m = re.exec(html))) {
@@ -545,6 +548,25 @@ const TAGS = new Set(('a abbr article aside b bdi blockquote body br button capt
 function selectAll(html, rule) {
     rule = String(rule || '').trim();
     if (!rule) return null;
+    // && 拼接（2026-12-22）：legado 语义是多条规则结果合并，如
+    // div.baseinfo&&class.pt-card@li、$.data[*]&&$.list[*]、class.x@title&&class.x@href。
+    // ## 之后是清理正则（其内部 && 是清理分隔符），只拆 ## 之前的部分。
+    {
+        const hi = rule.indexOf('##');
+        const head = hi >= 0 ? rule.slice(0, hi) : rule;
+        if (head.includes('&&') && !/<js>|@js:/i.test(head)) {
+            const parts = head.split('&&').map(x => x.trim()).filter(Boolean);
+            if (parts.length > 1) {
+                if (hi >= 0) parts[parts.length - 1] += rule.slice(hi);
+                let acc = [], anyOk = false, isText = false;
+                for (const p of parts) {
+                    const r = selectAll(html, p);
+                    if (r) { anyOk = true; acc = acc.concat(r.items); isText = isText || r.isText; }
+                }
+                return anyOk ? { items: acc, isText } : null;
+            }
+        }
+    }
     const alts = rule.split('||').map(x => x.trim()).filter(Boolean);
     if (!alts.length) return null;
 
@@ -566,15 +588,18 @@ function selectAll(html, rule) {
         const t = String(a).replace(/^@json:/i, '').trim();
         return t === '$' || t.startsWith('$.') || t.startsWith('$[');
     };
-    if (alts.some(isJp)) {
+    const isBareJp = (a) => /^[\w\u4e00-\u9fff\-]+(\.[\w\u4e00-\u9fff\-]+)*$/.test(String(a).trim());
+    const jsonProbe = (html != null && typeof html === 'object') ? html : parseJson(html);
+    if (alts.some(isJp) || (jsonProbe !== undefined && alts.some(isBareJp))) {
         const j = (html != null && typeof html === 'object') ? html : parseJson(html);
         if (j === undefined) return null; // 规则要 JSON 但响应不是 → 不可测
         for (const alt of alts) {
             let r = alt, clean = '';
             const ci = r.indexOf('##');
             if (ci >= 0) { clean = r.slice(ci + 2); r = r.slice(0, ci).trim(); }
-            if (!isJp(r)) continue;
-            const v = jpQuery(j, r);
+            if (!isJp(r) && !isBareJp(r)) continue;
+            // 裸 JSON 路径（data.data / list，2026-12-22）：响应确为 JSON 时等价 $.data.data
+            const v = jpQuery(j, isJp(r) ? r : '$.' + r);
             if (v === null) continue; // 高级语法 → 试下一备选
             const items = v.map(x => (x != null && typeof x === 'object') ? x : applyClean([String(x)], clean)[0]);
             return { items, isText: true };
@@ -592,6 +617,14 @@ function selectAll(html, rule) {
     let unionAcc = [];
     for (const alt of htmlChains) {
         let sel = alt;
+        // 选择器 + JS 后处理尾巴（2026-12-22）：如 class.x@li<js>排序/过滤</js>。
+        // JS 多为过滤/排序/解密，剥掉后用 base 选择器判「有没有东西」；
+        // 取不到仍走 usedNew 安全阀判不可测，不误判死。纯 JS 无 base 仍不可测。
+        let jsTail = false;
+        {
+            const jm = /<js>|@js:/i.exec(sel);
+            if (jm && sel.slice(0, jm.index).trim()) { sel = sel.slice(0, jm.index).trim(); jsTail = true; }
+        }
         if (!sel || DYN.test(sel)) continue;
         let clean = '';
         const ci = sel.indexOf('##');
@@ -609,7 +642,7 @@ function selectAll(html, rule) {
         //  ⑨ :not(.x) / :has(.x)（单层，不嵌套）
         // 安全阀：只要用了上述新写法且最终取不到元素，就按「不可测」返回 null，
         // 而不是返回空数组——空数组会被上游当成「搜索无结果」判死源，那是误杀。
-        let usedNew = false;
+        let usedNew = jsTail;
         // 「排除后缀 !N 把结果排到 0 条」标记：这是合法结果，安全阀不该把它判成不可测
         let exclTrimmedToEmpty = false;
         if (/^@css:/i.test(sel.trim())) { usedNew = true; sel = sel.trim().slice(5); }
@@ -683,12 +716,43 @@ function selectAll(html, rule) {
             let rev = false;
             if (tk.length > 1 && tk[0] === '-' && !/^!/.test(tk)) { rev = true; tk = tk.slice(1); usedNew = true; }
 
-            // ⑤ 属性选择器 [class="x"] / [id="x"]
+            // ⑤ 属性选择器 [attr="x"] 及运算符 ~= ^= $= *= !=（2026-12-22 扩到任意属性）
+            //    如 td[bgcolor$="#F8F9FC"]、tr[itemprop~=chapter]、article[class^="excerpt"]、
+            //    a[href~=/read/\d+]（~= 按 Jsoup 口径当正则）、[class="row"].-1（后接索引）
             let am;
-            if ((am = /^\[(class|id)\s*=\s*["']([^"']+)["']\]$/i.exec(tk))) {
+            if ((am = /^(?:([a-z][a-z0-9]*))?\[([\w\-]+)\s*([~^$*!]?=)\s*(?:"([^"]*)"|'([^']*)'|([^\]]+))\](?:[.:](-?\d+))?$/i.exec(tk))
+                && (!am[1] || TAGS.has(am[1].toLowerCase()))) {
                 usedNew = true;
+                const wantTag = am[1] ? am[1].toLowerCase() : null;
+                const attr = am[2].toLowerCase(), op = am[3];
+                const val = (am[4] !== undefined ? am[4] : am[5] !== undefined ? am[5] : am[6]).trim();
+                const aidx = am[7] !== undefined ? parseInt(am[7], 10) : null;
+                const matchAttr = (v) => {
+                    if (v === null) return op === '!=';
+                    if (op === '=') {
+                        if (attr === 'class' || attr === 'id') {
+                            return val.trim().split(/\s+/).every(w =>
+                                new RegExp('(?<![\\w-])' + esc(w) + '(?![\\w-])').test(v));
+                        }
+                        return v === val;
+                    }
+                    if (op === '!=') return v !== val;
+                    if (op === '^=') return v.startsWith(val);
+                    if (op === '$=') return v.endsWith(val);
+                    if (op === '*=') return v.includes(val);
+                    if (op === '~=') { try { return new RegExp(val).test(v); } catch (e) { return v.includes(val); } }
+                    return false;
+                };
                 let acc = [];
-                for (const f of frags) acc = acc.concat(innerAll(f, am[1].toLowerCase(), am[2]));
+                for (const f of frags) {
+                    const pool = wantTag ? innerAll(f, 'tag', wantTag) : allElements(f);
+                    acc = acc.concat(pool.filter(el => {
+                        const gt = el.indexOf('>');
+                        return matchAttr(attrVal(gt > 0 ? el.slice(0, gt + 1) : el, attr));
+                    }));
+                }
+                if (aidx !== null) acc = aidx < 0 ? (acc.length + aidx >= 0 ? [acc[acc.length + aidx]] : []) : (acc[aidx] ? [acc[aidx]] : []);
+                if (rev) acc.reverse();
                 frags = acc;
                 if (!frags.length) break;
                 continue;
@@ -708,7 +772,8 @@ function selectAll(html, rule) {
             //     @css:.keywords > div:has(.bookinfo)
             let rangeSlice = null;      // [a:b]
             let pseudoLt = null, pseudoGt = null, pseudoEq = null;
-            let nthChild = null;        // {offset, base}
+            let nthChild = null;        // {only, from, parity}
+            let bracketIdx = null;      // .row[-1] 单索引
             let firstChild = false, lastChild = false;
             let notSel = null, hasSel = null;
 
@@ -721,6 +786,11 @@ function selectAll(html, rule) {
                 if ((mm = /:lt\((\d+)\)$/i.exec(tk))) { pseudoLt = parseInt(mm[1], 10); tk = tk.slice(0, mm.index); usedNew = true; return true; }
                 if ((mm = /:gt\((\d+)\)$/i.exec(tk))) { pseudoGt = parseInt(mm[1], 10); tk = tk.slice(0, mm.index); usedNew = true; return true; }
                 if ((mm = /:eq\((\d+)\)$/i.exec(tk))) { pseudoEq = parseInt(mm[1], 10); tk = tk.slice(0, mm.index); usedNew = true; return true; }
+                if ((mm = /:nth-of-type\(\s*(?:(\d+)|n\s*\+\s*(\d+)|(odd|even))\s*\)$/i.exec(tk))) {
+                    nthChild = { only: mm[1] ? parseInt(mm[1], 10) : null, from: mm[2] ? parseInt(mm[2], 10) : null, parity: mm[3] ? mm[3].toLowerCase() : null };
+                    tk = tk.slice(0, mm.index); usedNew = true; return true;
+                }
+                if ((mm = /\[(-?\d+)\]$/.exec(tk))) { bracketIdx = parseInt(mm[1], 10); tk = tk.slice(0, mm.index); usedNew = true; return true; }
                 if ((mm = /:first-child$/i.exec(tk))) { firstChild = true; tk = tk.slice(0, mm.index); usedNew = true; return true; }
                 if ((mm = /:last-child$/i.exec(tk))) { lastChild = true; tk = tk.slice(0, mm.index); usedNew = true; return true; }
                 if ((mm = /:nth-child\(\s*(?:(\d+)\s*)?(?:n\s*\+\s*(\d+))?\s*\)$/i.exec(tk))) {
@@ -742,7 +812,7 @@ function selectAll(html, rule) {
                 type = 'tag'; name = m[1].toLowerCase();
                 const attr = m[2].toLowerCase(), val = m[3];
                 usedNew = true;
-                const filtered = innerAll(html, type, name).filter((el) => {
+                const filtered = frags.flatMap(f => innerAll(f, type, name)).filter((el) => {
                     const gt = el.indexOf('>');
                     const head = gt > 0 ? el.slice(0, gt + 1) : el;
                     const v2 = attrVal(head, attr);
@@ -778,6 +848,8 @@ function selectAll(html, rule) {
                 usedNew = true;
             } else if ((m = /^([a-z][a-z0-9]*)(?:[.:](-?\d+))?$/i.exec(tk)) && TAGS.has(m[1].toLowerCase())) {
                 type = 'tag'; name = m[1].toLowerCase(); if (m[2]) idx = parseInt(m[2], 10);
+            } else if ((m = /^([a-z][a-z0-9]*)[.:](-?\d+)$/i.exec(tk)) && TAGS.has(m[1].toLowerCase())) {
+                type = 'tag'; name = m[1].toLowerCase(); idx = parseInt(m[2], 10); usedNew = true;
             } else if ((m = /^([a-z][a-z0-9]*)\.([\w\u4e00-\u9fff\-\$]+?)(?:[.:](-?\d+))?$/i.exec(tk)) && TAGS.has(m[1].toLowerCase())) {
                 // 裸 tag.class（如 div.bk）
                 type = 'tagclass'; name = [m[1].toLowerCase(), m[2]]; if (m[3]) idx = parseInt(m[3], 10);
@@ -811,7 +883,9 @@ function selectAll(html, rule) {
             if (nthChild) {
                 if (nthChild.only != null) { const i = nthChild.only - 1; next = (next[i] !== undefined ? [next[i]] : []); }
                 else if (nthChild.from != null) next = next.slice(nthChild.from - 1);
+                else if (nthChild.parity) next = next.filter((_, i) => nthChild.parity === 'odd' ? i % 2 === 0 : i % 2 === 1);
             }
+            if (bracketIdx != null) next = bracketIdx < 0 ? (next.length + bracketIdx >= 0 ? [next[next.length + bracketIdx]] : []) : (next[bracketIdx] ? [next[bracketIdx]] : []);
             if (firstChild) next = next.slice(0, 1);
             if (lastChild) next = next.slice(-1);
             // ⑨ :not(sel) —— 排掉自身匹配该选择器的元素；:has(sel) —— 只留内含该选择器的元素
@@ -865,6 +939,18 @@ function selectAll(html, rule) {
 // 从单条结果取值：对象（JSON item）走 JSONPath + 常见字段兜底；字符串（HTML片段）走选择器
 function pickOne(item, rule) {
     rule = String(rule || '').trim();
+    // bookUrl 模板（2026-12-22）：https://x/{{$.type}}/{{$.id}}/、{$.bookId}、{{$._id}}
+    // item 为 JSON 对象时把 {{$.路径}}/{$.路径} 替换为字段值；含 JS 的模板不处理。
+    if (item != null && typeof item === 'object' && !/<js>|@js:/i.test(rule)
+        && (/\{\{\s*\$/.test(rule) || /\{\$\./.test(rule))) {
+        let bad = false;
+        const out = rule.replace(/\{\{\s*(\$[^}]*?)\s*\}\}|\{(\$\.[^}]*)\}/g, (whole, p1, p2) => {
+            const v = jpQuery(item, (p1 || p2).trim());
+            if (!v || !v.length || v[0] == null || typeof v[0] === 'object') { bad = true; return whole; }
+            return String(v[0]);
+        });
+        if (!bad && !out.includes('{{')) return out;
+    }
     if (!rule || /<js>|@js:/i.test(rule)) {
         rule = ''; // 动态规则不解析，直接走兜底
     }
