@@ -1,94 +1,60 @@
 {
- "generatedAt": 1797668323579,
- "runAt": "2026-12-19T08:18:43.579Z",
+ "generatedAt": 1797919530612,
+ "runAt": "2026-12-22T06:05:30.612Z",
  "oldRef": "HEAD",
- "baselineSha": "6741e366a9eb2ba048d7c71d9f0dea2d6155e412",
- "tier1": [
+ "baselineSha": "f67d2e56079f4d92acaeccc913e5cc09b18b7adf",
+ "tier1": [],
+ "tier2": [],
+ "resolved": [
   {
    "name": "🎃顶点小说🎃#8",
    "url": "https://www.dingdian888.com#🎃",
-   "traits": [
-    "POST"
-   ],
-   "oldNote": "三关全过",
-   "newNote": "搜索无结果",
-   "attempts": [
-    {
-     "pass": true,
-     "kind": "pass",
-     "stage": "PASS",
-     "reason": "三关全过"
-    },
-    {
-     "pass": false,
-     "kind": "fail",
-     "stage": "SEARCH_EMPTY",
-     "reason": "搜索无结果"
-    },
-    {
-     "pass": true,
-     "kind": "pass",
-     "stage": "PASS",
-     "reason": "三关全过"
-    },
-    {
-     "pass": false,
-     "kind": "fail",
-     "stage": "SEARCH_EMPTY",
-     "reason": "搜索无结果"
-    },
-    {
-     "pass": true,
-     "kind": "pass",
-     "stage": "PASS",
-     "reason": "三关全过"
-    }
-   ],
-   "verdict": "SUSPECT"
+   "tier": 1,
+   "prevVerdict": "SUSPECT",
+   "state": "RECOVERED",
+   "evidence": {
+    "health": 100,
+    "search": true,
+    "toc": true,
+    "content": true,
+    "chapters": 300,
+    "contentLen": 1343,
+    "note": "三关全过",
+    "flapping": true,
+    "recent": [
+     "pass",
+     "pass",
+     "pass",
+     "fail",
+     "pass"
+    ],
+    "checkedAt": 1797918832971
+   }
   },
   {
    "name": "优品文档（导+）",
    "url": "https://www.ypppt.com/",
-   "traits": [
-    "js规则"
-   ],
-   "oldNote": "三关全过",
-   "newNote": "正文页404",
-   "attempts": [
-    {
-     "pass": true,
-     "kind": "pass",
-     "stage": "PASS",
-     "reason": "三关全过"
-    },
-    {
-     "pass": true,
-     "kind": "pass",
-     "stage": "PASS",
-     "reason": "三关全过"
-    },
-    {
-     "pass": true,
-     "kind": "pass",
-     "stage": "PASS",
-     "reason": "三关全过"
-    },
-    {
-     "pass": true,
-     "kind": "pass",
-     "stage": "PASS",
-     "reason": "三关全过"
-    },
-    {
-     "pass": true,
-     "kind": "pass",
-     "stage": "PASS",
-     "reason": "三关全过"
-    }
-   ],
-   "verdict": "RECOVERED"
+   "tier": 1,
+   "prevVerdict": "RECOVERED",
+   "state": "RECOVERED",
+   "evidence": {
+    "health": 88,
+    "search": true,
+    "toc": true,
+    "content": true,
+    "chapters": 2,
+    "contentLen": 3875322,
+    "note": "三关全过",
+    "flapping": true,
+    "recent": [
+     "pass",
+     "pass",
+     "pass",
+     "fail",
+     "pass"
+    ],
+    "checkedAt": 1797918832971
+   }
   }
- ],
- "tier2": [],
- "resolved": []
+ ]
 }

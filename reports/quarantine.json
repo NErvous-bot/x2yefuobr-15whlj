@@ -1,10 +1,15 @@
 {
- "generatedAt": 1797668323649,
- "totalBefore": 660,
+ "generatedAt": 1797919530695,
+ "totalBefore": 661,
  "totalAfter": 660,
- "newThisRound": [],
+ "newThisRound": [
+  {
+   "url": "https://www.ibbs.pro/#",
+   "name": "情色小说🪜"
+  }
+ ],
  "releasedThisRound": [],
- "quarantineSize": 342,
- "stripped": 0,
- "changed": false
+ "quarantineSize": 343,
+ "stripped": 1,
+ "changed": true
 }

@@ -2,27 +2,25 @@
 旧报告 HEAD vs 新报告（只读复查，未修改任何书源）
 
 ━━ 迁移矩阵 ━━
-  127  available->available
-    2  available->broken
-   15  available->untestable
-    1  broken->broken
-    2  broken->removed
-    5  untestable->available
-    3  untestable->broken
+  129  available->available
+    3  available->untestable
+    2  broken->available
+    2  broken->broken
+    2  broken->untestable
+    8  untestable->available
+    2  untestable->broken
     1  untestable->removed
-  505  untestable->untestable
-新增源 0
+  509  untestable->untestable
+新增源 2
 
-━━ 一级复查：旧可用 → 确认坏 2 ━━
-  SUSPECT 1
-  RECOVERED 1
-  [SUSPECT 3/5] 🎃顶点小说🎃#8 | 阶段: PASS,SEARCH_EMPTY,PASS,SEARCH_EMPTY,PASS | 特征: POST
-  [RECOVERED 5/5] 优品文档（导+） | 阶段: PASS,PASS,PASS,PASS,PASS | 特征: js规则
+━━ 一级复查：旧可用 → 确认坏 0 ━━
 
 ━━ 二级复查：旧BL不可测 → 确认坏 0（保险丝模式：跳过实测） ━━
 
-━━ 往轮候选终态 0（基线 6741e36） ━━
+━━ 往轮候选终态 2（基线 f67d2e5） ━━
+  [RECOVERED] (T1 原SUSPECT) 🎃顶点小说🎃#8 h=100 [三关全过] recent=pass/pass/pass/fail/pass flap=true
+  [RECOVERED] (T1 原RECOVERED) 优品文档（导+） h=88 [三关全过] recent=pass/pass/pass/fail/pass flap=true
 
 ━━ 保险丝判定 ━━
-PASS：旧可用 → 确认坏 = 2（均属抖动/疑似误判，禁止删除即可）
+PASS：旧可用 → 确认坏 = 0
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

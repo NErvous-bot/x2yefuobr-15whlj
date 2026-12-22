@@ -1,5 +1,5 @@
 {
- "generatedAt": 1797668281814,
+ "generatedAt": 1797919530156,
  "layers": {
   "core": [
    {
@@ -67,9 +67,9 @@
    },
    {
     "name": "空白小说",
-    "score": 100,
+    "score": 94,
     "layer": "core",
-    "weight": 700,
+    "weight": 580,
     "url": "http://www.swsk.org"
    },
    {
@@ -192,13 +192,6 @@
     "url": "http://www.aixiashu.net"
    },
    {
-    "name": "⭕️PO文学",
-    "score": 92,
-    "layer": "core",
-    "weight": 540,
-    "url": "https://www.po18to.com"
-   },
-   {
     "name": "色友小说",
     "score": 100,
     "layer": "core",
@@ -206,25 +199,46 @@
     "url": "https://seyouxiaoshuo.com"
    },
    {
-    "name": "妙笔阁",
-    "score": 100,
-    "layer": "core",
-    "weight": 460,
-    "url": "https://miaobige.cc"
-   },
-   {
-    "name": "万相书城",
-    "score": 100,
-    "layer": "core",
-    "weight": 700,
-    "url": "https://www.wxsck.com"
-   },
-   {
     "name": "穿越小说",
     "score": 100,
     "layer": "core",
     "weight": 700,
     "url": "http://www.kk169.net"
+   },
+   {
+    "name": "UU看书",
+    "score": 100,
+    "layer": "core",
+    "weight": 700,
+    "url": "https://uukanshu.cc"
+   },
+   {
+    "name": "风扇枕说（日+）",
+    "score": 100,
+    "layer": "core",
+    "weight": 700,
+    "url": "https://kakuyomu.jp"
+   },
+   {
+    "name": "ncode_syosetu(成为",
+    "score": 92,
+    "layer": "core",
+    "weight": 540,
+    "url": "https://ncode.syosetu.com"
+   },
+   {
+    "name": "笔趣阁小说网",
+    "score": 100,
+    "layer": "core",
+    "weight": 700,
+    "url": "https://www.biqu5200.com"
+   },
+   {
+    "name": "📖 耽美小说",
+    "score": 100,
+    "layer": "core",
+    "weight": 700,
+    "url": "https://www.dmxs.org"
    },
    {
     "name": "笔趣阁🪜",
@@ -276,13 +290,6 @@
     "url": "https://www.biquge78.cc"
    },
    {
-    "name": "阳光中文网",
-    "score": 100,
-    "layer": "core",
-    "weight": 460,
-    "url": "http://www.ygzww.com"
-   },
-   {
     "name": "快眼看书",
     "score": 94,
     "layer": "core",
@@ -332,13 +339,6 @@
     "url": "https://manga18fx.com"
    },
    {
-    "name": "UU看书",
-    "score": 100,
-    "layer": "core",
-    "weight": 700,
-    "url": "https://uukanshu.cc"
-   },
-   {
     "name": "海马读书_值得收藏的海马文学小_",
     "score": 94,
     "layer": "core",
@@ -353,18 +353,32 @@
     "url": "http://www.rulianshi.org"
    },
    {
+    "name": "何以笙箫默小说电脑",
+    "score": 94,
+    "layer": "core",
+    "weight": 580,
+    "url": "http://www.yetianlian.net"
+   },
+   {
+    "name": "奇怪小说",
+    "score": 94,
+    "layer": "core",
+    "weight": 580,
+    "url": "http://www.yetianlian.info"
+   },
+   {
+    "name": "夜天连看",
+    "score": 94,
+    "layer": "core",
+    "weight": 580,
+    "url": "http://www.yetianlian.cc"
+   },
+   {
     "name": "海棠文学",
     "score": 92,
     "layer": "core",
     "weight": 540,
     "url": "https://m.haitangwx.com"
-   },
-   {
-    "name": "新欲望社",
-    "score": 92,
-    "layer": "core",
-    "weight": 540,
-    "url": "https://m.yuwangshe.net"
    },
    {
     "name": "🎃PO18文🎃",
@@ -528,13 +542,6 @@
     "url": "https://m.rourouwu10.com"
    },
    {
-    "name": "风扇枕说（日+）",
-    "score": 100,
-    "layer": "core",
-    "weight": 700,
-    "url": "https://kakuyomu.jp"
-   },
-   {
     "name": "神话之后（优+）",
     "score": 92,
     "layer": "core",
@@ -542,11 +549,25 @@
     "url": "https://www.shenhuazhihou.com"
    },
    {
-    "name": "ncode_syosetu(成为",
+    "name": "露露书",
+    "score": 92,
+    "layer": "core",
+    "weight": 540,
+    "url": "https://m.lulushu18.com"
+   },
+   {
+    "name": "妙笔阁",
     "score": 100,
     "layer": "core",
-    "weight": 700,
-    "url": "https://ncode.syosetu.com"
+    "weight": 460,
+    "url": "https://miaobige.cc"
+   },
+   {
+    "name": "阳光中文网",
+    "score": 100,
+    "layer": "core",
+    "weight": 460,
+    "url": "http://www.ygzww.com"
    },
    {
     "name": "🌟快读网",
@@ -564,7 +585,7 @@
    },
    {
     "name": "飞卢小说",
-    "score": 100,
+    "score": 95,
     "layer": "core",
     "weight": 460,
     "url": "https://wap.faloo.com"
@@ -620,7 +641,7 @@
    },
    {
     "name": "🎃去看小说网🎃",
-    "score": 100,
+    "score": 92,
     "layer": "core",
     "weight": 460,
     "url": "http://www.7kbook.com"
@@ -654,17 +675,10 @@
     "url": "http://www.pinshulou.com"
    },
    {
-    "name": "书法小说",
-    "score": 100,
-    "layer": "core",
-    "weight": 460,
-    "url": "http://www.sfwx.com"
-   },
-   {
     "name": "小说ABC",
     "score": 100,
     "layer": "core",
-    "weight": 460,
+    "weight": 700,
     "url": "http://www.xsabc.com"
    },
    {
@@ -675,48 +689,6 @@
     "url": "http://www.xxtxt.com"
    },
    {
-    "name": "何以笙箫默小说电脑",
-    "score": 94,
-    "layer": "core",
-    "weight": 580,
-    "url": "http://www.yetianlian.net"
-   },
-   {
-    "name": "奇怪小说",
-    "score": 94,
-    "layer": "core",
-    "weight": 580,
-    "url": "http://www.yetianlian.info"
-   },
-   {
-    "name": "夜天连看",
-    "score": 94,
-    "layer": "core",
-    "weight": 580,
-    "url": "http://www.yetianlian.cc"
-   },
-   {
-    "name": "露露书",
-    "score": 92,
-    "layer": "core",
-    "weight": 540,
-    "url": "https://m.lulushu18.com"
-   },
-   {
-    "name": "飞卢小说",
-    "score": 94,
-    "layer": "core",
-    "weight": 580,
-    "url": "http://tongren.faloo.com"
-   },
-   {
-    "name": "笔趣阁小说网",
-    "score": 100,
-    "layer": "core",
-    "weight": 700,
-    "url": "https://www.biqu5200.com"
-   },
-   {
     "name": "大唐小说（优+）",
     "score": 100,
     "layer": "core",
@@ -724,34 +696,90 @@
     "url": "https://www.dtxsw.com"
    },
    {
-    "name": "📖 耽美小说",
+    "name": "思兔閱讀🪜",
     "score": 100,
     "layer": "core",
     "weight": 700,
-    "url": "https://www.dmxs.org"
-   }
-  ],
-  "stable": [
-   {
-    "name": "思兔閱讀🪜",
-    "score": 86,
-    "layer": "stable",
-    "weight": 432,
     "url": "https://sto55.com"
    },
    {
     "name": "优四小说网",
-    "score": 86,
-    "layer": "stable",
-    "weight": 432,
+    "score": 94,
+    "layer": "core",
+    "weight": 580,
     "url": "http://www.xyusk.com"
    },
    {
     "name": "年代小说",
+    "score": 94,
+    "layer": "core",
+    "weight": 580,
+    "url": "http://www.4xiaoshuo.info"
+   },
+   {
+    "name": "🎃笔趣阁🎃#27",
+    "score": 92,
+    "layer": "core",
+    "weight": 460,
+    "url": "https://www.biquge345.com"
+   },
+   {
+    "name": "酷书阁小说网",
+    "score": 100,
+    "layer": "core",
+    "weight": 700,
+    "url": "https://www.kushuge.com"
+   },
+   {
+    "name": "🎃天书小说网🎃",
+    "score": 100,
+    "layer": "core",
+    "weight": 460,
+    "url": "http://www.tshu8.com"
+   },
+   {
+    "name": "辣小说网",
+    "score": 100,
+    "layer": "core",
+    "weight": 700,
+    "url": "https://www.txt520.org"
+   },
+   {
+    "name": "笔趣阁",
+    "score": 95,
+    "layer": "core",
+    "weight": 600,
+    "url": "https://www.xyuzhaiwu2.com"
+   },
+   {
+    "name": "🚬 肉文屋",
+    "score": 92,
+    "layer": "core",
+    "weight": 540,
+    "url": "https://m.rouwenwu14.com"
+   }
+  ],
+  "stable": [
+   {
+    "name": "飞卢小说",
+    "score": 89,
+    "layer": "stable",
+    "weight": 468,
+    "url": "http://tongren.faloo.com"
+   },
+   {
+    "name": "新欲望社",
+    "score": 87,
+    "layer": "stable",
+    "weight": 444,
+    "url": "https://m.yuwangshe.net"
+   },
+   {
+    "name": "🎃海棠书屋🎃#3",
     "score": 86,
     "layer": "stable",
     "weight": 432,
-    "url": "http://www.4xiaoshuo.info"
+    "url": "https://234.234516.xyz"
    },
    {
     "name": "渣女小说",
@@ -796,6 +824,13 @@
     "url": "https://www.diancang.xyz"
    },
    {
+    "name": "PO文屋",
+    "score": 82,
+    "layer": "stable",
+    "weight": 384,
+    "url": "https://m.powenwu16.com"
+   },
+   {
     "name": "渣女小说",
     "score": 78,
     "layer": "stable",
@@ -804,9 +839,9 @@
    },
    {
     "name": "禁漫大王",
-    "score": 76,
+    "score": 86,
     "layer": "stable",
-    "weight": 312,
+    "weight": 432,
     "url": "https://jmdw6.org"
    },
    {
@@ -874,7 +909,7 @@
    },
    {
     "name": "望书阁",
-    "score": 87,
+    "score": 79,
     "layer": "stable",
     "weight": 280,
     "url": "http://wap.wangshugu.info"
@@ -887,25 +922,32 @@
     "url": "http://m.xiaobanzhu.com"
    },
    {
-    "name": "🎃笔趣阁🎃#27",
-    "score": 88,
-    "layer": "stable",
-    "weight": 280,
-    "url": "https://www.biquge345.com"
-   },
-   {
-    "name": "🎃海棠书屋🎃#3",
+    "name": "四月天",
     "score": 86,
     "layer": "stable",
-    "weight": 432,
-    "url": "https://234.234516.xyz"
+    "weight": 280,
+    "url": "https://www.4yt.net"
    },
    {
-    "name": "PO文屋",
+    "name": "🚬 永远的神小说",
+    "score": 84,
+    "layer": "stable",
+    "weight": 408,
+    "url": "http://www.yydsxs.com"
+   },
+   {
+    "name": "爱尚小说（优）",
     "score": 82,
     "layer": "stable",
     "weight": 384,
-    "url": "https://m.powenwu16.com"
+    "url": "http://www.23hh.la"
+   },
+   {
+    "name": "🎃顶点小说🎃#8",
+    "score": 84,
+    "layer": "stable",
+    "weight": 408,
+    "url": "https://www.dingdian888.com"
    }
   ],
   "backup": [
@@ -929,60 +971,39 @@
     "layer": "backup",
     "weight": 276,
     "url": "https://www.jingdianbook.com"
+   },
+   {
+    "name": "优品文档（导+）",
+    "score": 66,
+    "layer": "backup",
+    "weight": 204,
+    "url": "https://www.ypppt.com"
    }
   ],
   "watch": [
    {
-    "name": "🎃顶点小说🎃#8",
-    "score": 11,
+    "name": "吾看书",
+    "score": 44,
     "layer": "watch",
     "weight": 50,
-    "url": "https://www.dingdian888.com"
+    "url": "https://www.wukanshu.cc"
    },
    {
-    "name": "优品文档（导+）",
-    "score": 38,
-    "layer": "watch",
-    "weight": 50,
-    "url": "https://www.ypppt.com"
-   },
-   {
-    "name": "情色小说🪜",
+    "name": "三三言情",
     "score": 7,
     "layer": "watch",
     "weight": 50,
-    "url": "https://www.ibbs.pro"
-   },
-   {
-    "name": "书迷楼",
-    "score": 7,
-    "layer": "watch",
-    "weight": 50,
-    "url": "https://www.shumilou.co"
+    "url": "https://www.sansanyanqing.com"
    },
    {
     "name": "安之原创",
-    "score": 11,
-    "layer": "watch",
-    "weight": 50,
-    "url": "http://www.azycjd.com"
-   },
-   {
-    "name": "PO18文学#4",
     "score": 0,
     "layer": "watch",
     "weight": 50,
-    "url": "https://www.po18.asia"
+    "url": "http://www.azycjd.com"
    }
   ],
   "js-dependent": [
-   {
-    "name": "酷书阁小说网",
-    "score": null,
-    "layer": "js-dependent",
-    "weight": 260,
-    "url": "https://www.kushuge.com"
-   },
    {
     "name": "稻草书屋",
     "score": null,
@@ -991,25 +1012,11 @@
     "url": "https://www.dcrbk.com"
    },
    {
-    "name": "四月天",
-    "score": null,
-    "layer": "js-dependent",
-    "weight": 260,
-    "url": "https://www.4yt.net"
-   },
-   {
     "name": "夜伴书屋",
     "score": null,
     "layer": "js-dependent",
     "weight": 260,
     "url": "https://www.ybswa.com"
-   },
-   {
-    "name": "🎃天书小说网🎃",
-    "score": null,
-    "layer": "js-dependent",
-    "weight": 260,
-    "url": "http://www.tshu8.com"
    },
    {
     "name": "御宅屋",
@@ -1738,13 +1745,6 @@
     "layer": "js-dependent",
     "weight": 200,
     "url": "https://bcshuku.com"
-   },
-   {
-    "name": "速读谷",
-    "score": null,
-    "layer": "js-dependent",
-    "weight": 200,
-    "url": "https://www.sudugu.org"
    },
    {
     "name": "可阅文学",
@@ -3315,97 +3315,62 @@
     "url": "https://www.xiguashuwu4.com"
    },
    {
-    "name": "吾看书",
-    "score": null,
-    "layer": "js-dependent",
-    "weight": 260,
-    "url": "https://www.wukanshu.cc"
-   },
-   {
     "name": "紫云宫ᵃ",
     "score": null,
     "layer": "js-dependent",
     "weight": 200,
     "url": "https://www.ziyungong.cc"
+   },
+   {
+    "name": "乐乎文章（优）",
+    "score": null,
+    "layer": "js-dependent",
+    "weight": 200,
+    "url": "https://newsmiss.lofter.com"
+   },
+   {
+    "name": "速读谷",
+    "score": null,
+    "layer": "js-dependent",
+    "weight": 200,
+    "url": "https://www.sudugu520.com"
+   },
+   {
+    "name": "速读谷",
+    "score": null,
+    "layer": "js-dependent",
+    "weight": 200,
+    "url": "https://www.sudugu.org"
    }
   ],
   "untestable": [
+   {
+    "name": "万相书城",
+    "score": null,
+    "layer": "untestable",
+    "weight": 120,
+    "url": "https://www.wxsck.com"
+   },
+   {
+    "name": "⭕️PO文学",
+    "score": null,
+    "layer": "untestable",
+    "weight": 120,
+    "url": "https://www.po18to.com"
+   },
+   {
+    "name": "书法小说",
+    "score": null,
+    "layer": "untestable",
+    "weight": 120,
+    "url": "http://www.sfwx.com"
+   },
    {
     "name": "精品小说",
     "score": null,
     "layer": "untestable",
     "weight": 160,
     "url": "https://jpxs123.cc"
-   },
-   {
-    "name": "辣小说网",
-    "score": null,
-    "layer": "untestable",
-    "weight": 120,
-    "url": "https://www.txt520.org"
-   },
-   {
-    "name": "万象书城",
-    "score": null,
-    "layer": "untestable",
-    "weight": 120,
-    "url": "https://www.wxscs.com"
-   },
-   {
-    "name": "笔趣阁",
-    "score": null,
-    "layer": "untestable",
-    "weight": 120,
-    "url": "https://www.xyuzhaiwu2.com"
-   },
-   {
-    "name": "🚬 肉文屋",
-    "score": null,
-    "layer": "untestable",
-    "weight": 120,
-    "url": "https://m.rouwenwu14.com"
-   },
-   {
-    "name": "🎃猩猩小说🎃",
-    "score": null,
-    "layer": "untestable",
-    "weight": 120,
-    "url": "https://444.1006sd.com"
-   },
-   {
-    "name": "🚬 肉书屋",
-    "score": null,
-    "layer": "untestable",
-    "weight": 120,
-    "url": "https://m.roushuwu7.com"
-   },
-   {
-    "name": "靠谱小说",
-    "score": null,
-    "layer": "untestable",
-    "weight": 120,
-    "url": "http://www.kptxt.com"
-   },
-   {
-    "name": "🚬 永远的神小说",
-    "score": null,
-    "layer": "untestable",
-    "weight": 120,
-    "url": "http://www.yydsxs.com"
-   },
-   {
-    "name": "爱尚小说（优）",
-    "score": null,
-    "layer": "untestable",
-    "weight": 120,
-    "url": "http://www.23hh.la"
-   },
-   {
-    "name": "旧钢笔",
-    "score": null,
-    "layer": "untestable",
-    "weight": 120,
-    "url": "https://p.jiugangbi.com"
    },
    {
     "name": "精华书阁",
@@ -3653,6 +3618,41 @@
     "url": "https://www.hljzc.cc"
    },
    {
+    "name": "万象书城",
+    "score": null,
+    "layer": "untestable",
+    "weight": 120,
+    "url": "https://www.wxscs.com"
+   },
+   {
+    "name": "🎃猩猩小说🎃",
+    "score": null,
+    "layer": "untestable",
+    "weight": 120,
+    "url": "https://444.1006sd.com"
+   },
+   {
+    "name": "🚬 肉书屋",
+    "score": null,
+    "layer": "untestable",
+    "weight": 120,
+    "url": "https://m.roushuwu7.com"
+   },
+   {
+    "name": "靠谱小说",
+    "score": null,
+    "layer": "untestable",
+    "weight": 120,
+    "url": "http://www.kptxt.com"
+   },
+   {
+    "name": "旧钢笔",
+    "score": null,
+    "layer": "untestable",
+    "weight": 120,
+    "url": "https://p.jiugangbi.com"
+   },
+   {
     "name": "独步小说",
     "score": null,
     "layer": "untestable",
@@ -3782,7 +3782,7 @@
     "name": "读古文学",
     "score": null,
     "layer": "untestable",
-    "weight": 90,
+    "weight": 130,
     "url": "https://www.dugujin.com"
    },
    {
@@ -3978,7 +3978,7 @@
     "name": "连城读书",
     "score": null,
     "layer": "untestable",
-    "weight": 90,
+    "weight": 130,
     "url": "https://lcread.com"
    },
    {
@@ -4115,13 +4115,6 @@
     "url": "http://www.trxs.org"
    },
    {
-    "name": "月下独酌",
-    "score": null,
-    "layer": "untestable",
-    "weight": 90,
-    "url": "https://www.yuexia.net"
-   },
-   {
     "name": "爪机书屋",
     "score": null,
     "layer": "untestable",
@@ -4155,13 +4148,6 @@
     "layer": "untestable",
     "weight": 90,
     "url": "http://www.daomubiji.com"
-   },
-   {
-    "name": "三三言情",
-    "score": null,
-    "layer": "untestable",
-    "weight": 90,
-    "url": "https://www.sansanyanqing.com"
    },
    {
     "name": "书盟小说",
@@ -4631,9 +4617,31 @@
     "layer": "untestable",
     "weight": 90,
     "url": "https://www.qishuzw.com"
+   },
+   {
+    "name": "书迷楼",
+    "score": null,
+    "layer": "untestable",
+    "weight": 130,
+    "url": "https://www.shumilou.co"
+   },
+   {
+    "name": "PO18文学#4",
+    "score": null,
+    "layer": "untestable",
+    "weight": 120,
+    "url": "https://www.po18.asia"
    }
   ],
-  "dead": []
+  "dead": [
+   {
+    "name": "情色小说🪜",
+    "score": 3,
+    "layer": "dead",
+    "weight": 5,
+    "url": "https://www.ibbs.pro"
+   }
+  ]
  },
- "total": 660
+ "total": 661
 }
