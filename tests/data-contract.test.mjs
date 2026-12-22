@@ -128,7 +128,8 @@ test('导出产物包含 score.js 依赖的全部字段', () => {
     }
     // 2026-12-16 新增：正文质量标注（数组，四类：试读墙/需登录/半截/引流广告）
     assert.ok(Array.isArray(row.contentQuality), '导出缺少正文质量字段: contentQuality');
-    assert.equal(Object.keys(row).length, 20, '字段数应为 20（17 + ipBlocked/deepLimited/deepNote + contentQuality）');
+    assert.ok(Number.isFinite(row.untestableStreak), '导出缺少长期不可测标记: untestableStreak');
+    assert.equal(Object.keys(row).length, 21, '字段数应为 21（20 + untestableStreak）');
 });
 
 test('导出→导入往返后，评分基础分与原始报告一致', () => {

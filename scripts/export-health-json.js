@@ -178,6 +178,9 @@ function main() {
             deepNote: safeString(v.deepNote === undefined ? '' : v.deepNote, 24),
             // 2026-12-16：正文质量四类标注，score.js 降权依据。
             contentQuality: Array.isArray(v.contentQuality) ? v.contentQuality.map((x) => safeString(x, 16)).filter(Boolean) : [],
+            // 2026-12-22 P0：长期不可测复核标记（只标记报告，不判死不降权）。
+            // #22 只加在 health.js，漏了导出+update.yml 两道白名单，字段被静默丢弃。
+            untestableStreak: Number.isFinite(v.untestableStreak) ? Math.max(0, Math.floor(v.untestableStreak)) : 0,
         });
     }
 
