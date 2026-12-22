@@ -80,7 +80,7 @@ function scoreOf(r, g, ms) {
     const now = Date.now();
     const sources = {};
     const testedKeys = new Set();
-    let usable = 0, dead = 0, untestable = 0, ipBlocked = 0, scoreSum = 0, scoreN = 0, flappingN = 0;
+    let usable = 0, dead = 0, untestable = 0, ipBlocked = 0, scoreSum = 0, scoreN = 0, flappingN = 0, longUntestable = 0;
     for (const [s, r, ms, explore] of tested) {
         const k = norm(s.bookSourceUrl); if (!k) continue;
         testedKeys.add(k);
@@ -100,12 +100,16 @@ function scoreOf(r, g, ms) {
         if (h !== null) recent.push(g.content ? 'pass' : 'fail');
         const flapping = recent.includes('pass') && recent.includes('fail');
         if (flapping) flappingN++;
+        // 长期不可测复核标记（2026-12-22 P0）：连续不可测轮次，只标记报告，不判死不降权。
+        // 有结论（pass/fail）即清零；streak>=4 进 summary.longUntestable 名单供人工复核。
+        const untestableStreak = h === null ? (Number(prev.untestableStreak) || 0) + 1 : 0;
+        if (untestableStreak >= 4) longUntestable++;
         sources[k] = {
             name: String(s.bookSourceName || '').slice(0, 30),
             health: h, search: g.search, toc: g.toc, content: g.content,
             chapters: r.chapters || 0, contentLen: r.contentLen || 0,
             responseTime: ms, note: String(r.reason || '').slice(0, 30), checkedAt: now,
-            recent, flapping,
+            recent, flapping, untestableStreak,
             // ipBlocked：CI 的 IP 被站点拉黑，与「源质量」无关。
             // 单独成态的理由见 aging-test.js 的 doSearch —— 这批源在手机上可用，
             // 不能和「规则超出测试器能力」一起压到保护池最低权重。
@@ -134,6 +138,7 @@ function scoreOf(r, g, ms) {
             carriedAgeSum += age;
             if (age > carriedMaxAge) carriedMaxAge = age;
             if (v.flapping) flappingN++;
+            if ((Number(v.untestableStreak) || 0) >= 4) longUntestable++;
         }
     }
     const carriedAvgAge = carried > 0 ? (carriedAgeSum / carried).toFixed(1) + '天' : 'N/A';
@@ -157,7 +162,7 @@ function scoreOf(r, g, ms) {
         summary: {
             total: list.length, tested: tested.length, usable, broken: dead, untestable, carried,
             ipBlocked,
-            flapping: flappingN,
+            flapping: flappingN, longUntestable,
             // 发现页四态（互斥）：exploreOk + exploreBad + exploreUnknown + exploreAbsent = total
             exploreOk: exOk, exploreBad: exBad, exploreUnknown: exUnknown, exploreAbsent: exAbsent,
         },

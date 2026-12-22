@@ -69,7 +69,11 @@
       },
       "searchUrl": "https://www.sudugu520.com/i/sor.aspx?key={{key}}",
       "weight": 200
-    }
+    },
+    "status": "pending",
+    "verifyAfter": "2026-12-25",
+    "lastVerifiedAt": null,
+    "verifyNote": "修复已进成品，待下一轮 eval（filter 前检测）验证三关；验证后改 status=verified 并填 lastVerifiedAt，失败改 failed 并决定回滚或再修"
   },
   {
     "action": "patch",
@@ -86,6 +90,10 @@
         "coverUrl": ""
       },
       "lastUpdateTime": 1797908726397
-    }
+    },
+    "status": "pending",
+    "verifyAfter": "2026-12-25",
+    "lastVerifiedAt": null,
+    "verifyNote": "修复已进成品，待下一轮 eval（filter 前检测）验证三关；验证后改 status=verified 并填 lastVerifiedAt，失败改 failed 并决定回滚或再修"
   }
 ]

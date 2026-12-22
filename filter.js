@@ -305,6 +305,13 @@ function variants(o) {
             const repairs = JSON.parse(fs.readFileSync('source-repairs.json', 'utf8'));
             let applied = 0;
             for (const r of (Array.isArray(repairs) ? repairs : [])) {
+                // 验证状态（2026-12-22 P0）：status=pending 且过了 verifyAfter 还没验证 → 警告，不擅自删除修复。
+                // 无状态字段的旧条目照常应用（向后兼容）。
+                if (r.status === 'pending' && r.verifyAfter && Date.now() > Date.parse(r.verifyAfter)) {
+                    console.log('⚠️ 修复登记待验证已过期: ' + (r.name || r.bookSourceUrl || '') + '（verifyAfter=' + r.verifyAfter + '，请看最新一轮 eval 结果后更新 status）');
+                } else if (r.status === 'failed') {
+                    console.log('⚠️ 修复登记已标记验证失败: ' + (r.name || r.bookSourceUrl || '') + '（仍应用中，请决定回滚或再修）');
+                }
                 if (r.action === 'add' && r.source && r.source.bookSourceUrl) {
                     const k = norm(r.source.bookSourceUrl);
                     if (k && !list.some(s => norm(s.bookSourceUrl) === k)) { list.push(r.source); applied++; }
