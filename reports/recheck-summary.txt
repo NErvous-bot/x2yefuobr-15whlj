@@ -3,24 +3,24 @@
 
 ━━ 迁移矩阵 ━━
   129  available->available
-    3  available->untestable
-    2  broken->available
+    1  available->broken
+    9  available->untestable
     2  broken->broken
-    2  broken->untestable
-    8  untestable->available
-    2  untestable->broken
-    1  untestable->removed
-  509  untestable->untestable
-新增源 2
+    1  broken->removed
+    1  broken->untestable
+   20  untestable->available
+    9  untestable->broken
+  487  untestable->untestable
+新增源 1
 
-━━ 一级复查：旧可用 → 确认坏 0 ━━
+━━ 一级复查：旧可用 → 确认坏 1 ━━
+  SUSPECT 1
+  [SUSPECT 1/5] 🎃顶点小说🎃#8 | 阶段: SEARCH_EMPTY,SEARCH_EMPTY,SEARCH_EMPTY,PASS,SEARCH_EMPTY | 特征: POST
 
-━━ 二级复查：旧BL不可测 → 确认坏 0（保险丝模式：跳过实测） ━━
+━━ 二级复查：旧BL不可测 → 确认坏 4（保险丝模式：跳过实测） ━━
 
-━━ 往轮候选终态 2（基线 f67d2e5） ━━
-  [RECOVERED] (T1 原SUSPECT) 🎃顶点小说🎃#8 h=100 [三关全过] recent=pass/pass/pass/fail/pass flap=true
-  [RECOVERED] (T1 原RECOVERED) 优品文档（导+） h=88 [三关全过] recent=pass/pass/pass/fail/pass flap=true
+━━ 往轮候选终态 0（基线 69d4d12） ━━
 
 ━━ 保险丝判定 ━━
-PASS：旧可用 → 确认坏 = 0
+PASS：旧可用 → 确认坏 = 1（均属抖动/疑似误判，禁止删除即可）
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

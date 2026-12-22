@@ -1,11 +1,10 @@
 {
- "generatedAt": 1797918832971,
- "product": 661,
+ "generatedAt": 1797930425117,
+ "product": 660,
  "covered": 659,
- "coverageRatio": 0.997,
+ "coverageRatio": 0.9985,
  "uncovered": [
-  "https://newsmiss.lofter.com",
-  "https://www.sudugu520.com"
+  "https://www.yuexia.net"
  ],
  "orphan": [],
  "droppedRows": 1,

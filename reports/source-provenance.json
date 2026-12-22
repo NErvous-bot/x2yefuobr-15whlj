@@ -1,5 +1,5 @@
 {
- "generatedAt": 1797919456812,
+ "generatedAt": 1797931086386,
  "byUrl": {
   "http://www.7kbook.com": {
    "id": "shidahuilang-bak",
@@ -587,11 +587,6 @@
    "publicPublish": true
   },
   "https://www.yeduge.com": {
-   "id": "shidahuilang-bak",
-   "license": "GPL-3.0",
-   "publicPublish": true
-  },
-  "https://www.ibbs.pro": {
    "id": "shidahuilang-bak",
    "license": "GPL-3.0",
    "publicPublish": true
@@ -1205,11 +1200,6 @@
    "id": "shidahuilang-bak",
    "license": "GPL-3.0",
    "publicPublish": true
-  },
-  "https://newsmiss.lofter.com": {
-   "id": "aoaostar",
-   "license": "NONE",
-   "publicPublish": false
   },
   "https://www.jjjjxsw.com": {
    "id": "shidahuilang-bak",
@@ -2587,5 +2577,5 @@
    "publicPublish": false
   }
  },
- "unlockedOverlap": 819
+ "unlockedOverlap": 814
 }

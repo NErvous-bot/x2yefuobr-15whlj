@@ -1,8 +1,8 @@
 {
- "https://www.yuexia.net": {
-  "name": "月下独酌",
+ "https://newsmiss.lofter.com": {
+  "name": "乐乎文章（优）",
   "reason": "probe-dead",
-  "evidence": "domain dead: https://www.yuexia.net"
+  "evidence": "domain dead: https://newsmiss.lofter.com"
  },
  "http://m.yuzhaiwu520.org": {
   "name": "🚬 御宅屋③",
@@ -33,11 +33,6 @@
   "name": "七猫小说",
   "reason": "aging-failed",
   "evidence": "搜索无结果"
- },
- "https://www.99duxiaoshuo.com": {
-  "name": "九九读小说",
-  "reason": "aging-failed",
-  "evidence": "搜索接口404"
  },
  "https://www.soshuw.net": {
   "name": "搜书网",
@@ -124,11 +119,6 @@
   "reason": "aging-failed",
   "evidence": "正文不足200字（实得45）；另换 2 本仍失败"
  },
- "https://m.yushuwu.club": {
-  "name": "新御书屋",
-  "reason": "aging-failed",
-  "evidence": "正文不足200字（实得0）；另换 2 本仍失败"
- },
  "http://www.qkzw.cc": {
   "name": "奇快中文",
   "reason": "aging-failed",
@@ -149,11 +139,6 @@
   "reason": "aging-failed",
   "evidence": "搜索无结果"
  },
- "https://www.liyuxiang.cc": {
-  "name": "🔥 鲤鱼乡①",
-  "reason": "aging-failed",
-  "evidence": "搜索无结果"
- },
  "http://www.duanqiufeng.com": {
   "name": "断秋风",
   "reason": "aging-failed",
@@ -166,16 +151,6 @@
  },
  "http://m.uuxsw8.cc": {
   "name": "☘️UU小说☘️",
-  "reason": "aging-failed",
-  "evidence": "搜索无结果"
- },
- "https://noc.syosetu.com/top/top": {
-  "name": "ノクターンノベルズ",
-  "reason": "aging-failed",
-  "evidence": "搜索无结果"
- },
- "https://mnlt.syosetu.com/top/top": {
-  "name": "ムーンライトノベルズ",
   "reason": "aging-failed",
   "evidence": "搜索无结果"
  },
@@ -204,11 +179,6 @@
   "reason": "aging-failed",
   "evidence": "搜索无结果"
  },
- "http://www.xiaoshuobuluo.com": {
-  "name": "小说部落",
-  "reason": "aging-failed",
-  "evidence": "搜索接口410"
- },
  "https://sobooks.net": {
   "name": "📚 SoBook",
   "reason": "aging-failed",
@@ -228,6 +198,11 @@
   "name": "🔴新欲望社[分页]",
   "reason": "aging-failed",
   "evidence": "搜索接口404"
+ },
+ "http://www.8kbook.com": {
+  "name": "🔖八块小说网",
+  "reason": "aging-failed",
+  "evidence": "目录为空"
  },
  "http://hao8.net": {
   "name": "好吧小说",
