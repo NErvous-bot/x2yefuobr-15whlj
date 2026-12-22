@@ -365,7 +365,36 @@ function grade(v) {
 if (require.main === module) {
 try {
     const list = JSON.parse(fs.readFileSync('legado.json', 'utf8'));
-    const H = JSON.parse(fs.readFileSync('health/source_health.json', 'utf8')).sources || {};
+    const healthReport = JSON.parse(fs.readFileSync('health/source_health.json', 'utf8'));
+    const H = healthReport.sources || {};
+    // 长期不可测标记回填（2026-12-22）：untestableStreak 由 health.js 产出、
+    // export-health-json 导出，但 update.yml 导入重建的字段白名单还没包含它
+    // （连接器无 workflows 权限，改不了 update.yml），字段在导入时被丢弃。
+    // 这里从同轮求值产物 js-eval-result.json 把 streak 合并回健康报告并补
+    // summary.longUntestable；只标记报告，不参与评分/权重。产物不存在
+    // （本地单独跑 score.js）则跳过。update.yml 白名单补齐后本段可删。
+    try {
+        if (fs.existsSync('js-eval-result.json')) {
+            const evalRows = JSON.parse(fs.readFileSync('js-eval-result.json', 'utf8')).results || [];
+            let filled = 0;
+            for (const r of evalRows) {
+                const v = H[r.url];
+                if (v && Number.isFinite(r.untestableStreak)) {
+                    v.untestableStreak = Math.max(0, Math.floor(r.untestableStreak));
+                    filled++;
+                }
+            }
+            if (filled > 0) {
+                healthReport.summary = healthReport.summary || {};
+                healthReport.summary.longUntestable =
+                    Object.values(H).filter((v) => (v.untestableStreak || 0) >= 4).length;
+                fs.writeFileSync('health/source_health.json', JSON.stringify(healthReport));
+                console.log('长期不可测标记回填: ' + filled + ' 源，longUntestable=' + healthReport.summary.longUntestable);
+            }
+        }
+    } catch (e) {
+        console.warn('长期不可测标记回填跳过（不影响评分）: ' + e.message);
+    }
 
     const layers = { core: [], stable: [], backup: [], watch: [], untestable: [], 'js-dependent': [], dead: [] };
     const tagCount = {};

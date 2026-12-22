@@ -70,10 +70,10 @@
       "searchUrl": "https://www.sudugu520.com/i/sor.aspx?key={{key}}",
       "weight": 200
     },
-    "status": "pending",
+    "status": "verified",
     "verifyAfter": "2026-12-25",
-    "lastVerifiedAt": null,
-    "verifyNote": "修复已进成品，待下一轮 eval（filter 前检测）验证三关；验证后改 status=verified 并填 lastVerifiedAt，失败改 failed 并决定回滚或再修"
+    "lastVerifiedAt": "2026-12-22",
+    "verifyNote": "2026-12-22 流水线（a22d0a7）三关全过：999章、响应0.9s、健康100。验证通过。"
   },
   {
     "action": "patch",
@@ -91,9 +91,9 @@
       },
       "lastUpdateTime": 1797908726397
     },
-    "status": "pending",
+    "status": "verified",
     "verifyAfter": "2026-12-25",
-    "lastVerifiedAt": null,
-    "verifyNote": "修复已进成品，待下一轮 eval（filter 前检测）验证三关；验证后改 status=verified 并填 lastVerifiedAt，失败改 failed 并决定回滚或再修"
+    "lastVerifiedAt": "2026-12-22",
+    "verifyNote": "2026-12-22 流水线（a22d0a7）三关全过：361章、正文5420字、truncated标注、响应23s偏慢。验证通过，慢速留意。"
   }
 ]
