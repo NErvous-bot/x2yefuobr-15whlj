@@ -119,6 +119,16 @@ async function fetchPage(url, opt) {
 const { norm, originOf } = require('./src/source-id');
 const esc = s => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
+// 取开标签里某属性的值，兼容无引号写法（<div id=abl4> 是合法 HTML，Jsoup 能解析；
+// 只认带引号会把这类老站误判成目录为空——连城读书即此例，2026-12-22 补）。
+// 返回 null = 属性不存在；空字符串 = 属性存在但值为空。
+function attrVal(head, attr) {
+    const re = new RegExp('(?<![-\\w])' + esc(attr) + '\\s*=\\s*(?:(["\'])([^"\']*)\\1|([^\\s>]+))', 'i');
+    const m = re.exec(head);
+    if (!m) return null;
+    return m[2] !== undefined ? m[2] : m[3];
+}
+
 // 反爬验证页识别（百度安全验证/Cloudflare/通用验证码）：CI 环境 IP 触发 ≠ 源坏了 → 不可测豁免
 // 仅在"本该判死"时兜底检查，避免误伤正常页
 function isChallenge(t) {
@@ -269,11 +279,9 @@ function applyXPathCond(els, cond) {
         return els.filter((el) => {
             const gt = el.indexOf('>');
             const head = gt > 0 ? el.slice(0, gt + 1) : el;
-            const re3 = new RegExp(attr + '\\s*=\\s*(["\'])([^"\']*)\\1', 'i');
-            const am3 = re3.exec(head);
-            if (want === undefined) return !!am3;
-            if (!am3) return false;
-            return am3[2] === want;
+            const v3 = attrVal(head, attr);
+            if (want === undefined) return v3 !== null;
+            return v3 === want;
         });
     }
     return null; // 超出子集
@@ -340,9 +348,7 @@ function xpathLite(html, expr) {
                 return curEls.map((el) => {
                     const gt = el.indexOf('>');
                     const head = gt > 0 ? el.slice(0, gt + 1) : el;
-                    const re4 = new RegExp(attr + '\\s*=\\s*(["\'])([^"\']*)\\1', 'i');
-                    const am4 = re4.exec(head);
-                    return am4 ? am4[2] : '';
+                    return attrVal(head, attr) || '';
                 });
             }
             return curEls;
@@ -395,11 +401,9 @@ function xpathLite(html, expr) {
             els = els.filter((el) => {
                 const gt = el.indexOf('>');
                 const head = gt > 0 ? el.slice(0, gt + 1) : el;
-                const re3 = new RegExp(attr + '\\s*=\\s*(["\'])([^"\']*)\\1', 'i');
-                const am3 = re3.exec(head);
-                if (want === undefined) return !!am3;
-                if (!am3) return false;
-                return am3[2] === want;
+                const v3 = attrVal(head, attr);
+                if (want === undefined) return v3 !== null;
+                return v3 === want;
             });
         } else return null; // 含 and/or/contains 等 → 超出子集
     }
@@ -410,9 +414,7 @@ function xpathLite(html, expr) {
         return els.map((el) => {
             const gt = el.indexOf('>');
             const head = gt > 0 ? el.slice(0, gt + 1) : el;
-            const re4 = new RegExp(attr + '\\s*=\\s*(["\'])([^"\']*)\\1', 'i');
-            const am4 = re4.exec(head);
-            return am4 ? am4[2] : '';
+            return attrVal(head, attr) || '';
         });
     }
     return els;
@@ -445,26 +447,25 @@ function innerAll(html, type, name) {
             .filter(el => new RegExp('^<' + tag + '\\b', 'i').test(el))
             .filter(el => {
                 const gt = el.indexOf('>');
-                const cm = /class\s*=\s*(["'"])([^"']*)\1/i.exec(gt > 0 ? el.slice(0, gt + 1) : el);
-                return !!(cm && clsRe.test(cm[2]));
+                const cv = attrVal(gt > 0 ? el.slice(0, gt + 1) : el, 'class');
+                return !!(cv && clsRe.test(cv));
             });
     } else if (type === 'tagclass') {
         // CSS 的 tag.class（如 div.bk）：先按标签取元素，再用开标签里的 class 过滤
         const nameRe = new RegExp('(?<![\\w-])' + esc(name[1]) + '(?![\\w-])');
         return innerAll(html, 'tag', name[0]).filter(el => {
             const gt = el.indexOf('>');
-            const cm = /class\s*=\s*(["'])([^"']*)\1/i.exec(gt > 0 ? el.slice(0, gt + 1) : el);
-            return !!(cm && nameRe.test(cm[2]));
+            const cv = attrVal(gt > 0 ? el.slice(0, gt + 1) : el, 'class');
+            return !!(cv && nameRe.test(cv));
         });
     } else {
         const nameRe = new RegExp('(?<![\\w-])' + esc(name) + '(?![\\w-])');
-        const attrRe = new RegExp('(?<![-\\w])' + (type === 'class' ? 'class' : 'id') + '\\s*=\\s*(["\'])([^"\']*)\\1', 'i');
         const re = /<(\w+)([^>]*)>/g;
         let m;
         while ((m = re.exec(html))) {
             if (VOID.has(m[1].toLowerCase())) continue;
-            const am = attrRe.exec(m[2]);
-            if (am && nameRe.test(am[2])) hits.push([m.index, m[0]]);
+            const av = attrVal(m[2], type === 'class' ? 'class' : 'id');
+            if (av && nameRe.test(av)) hits.push([m.index, m[0]]);
         }
     }
     const els = [];
@@ -491,8 +492,10 @@ function toText(t) {
 }
 
 function firstHref(frag) {
-    const m = /<a\b[^>]*?\bhref\s*=\s*["']([^"']+)["']/i.exec(frag);
-    return m ? m[1].trim() : '';
+    const m = /<a\b[^>]*>/i.exec(frag);
+    if (!m) return '';
+    const v = attrVal(m[0], 'href');
+    return v ? v.trim() : '';
 }
 
 function applyClean(items, clean) {
@@ -742,11 +745,10 @@ function selectAll(html, rule) {
                 const filtered = innerAll(html, type, name).filter((el) => {
                     const gt = el.indexOf('>');
                     const head = gt > 0 ? el.slice(0, gt + 1) : el;
-                    const re2 = new RegExp(attr + '\\s*=\\s*(["\'])([^"\']*)\\1', 'i');
-                    const am2 = re2.exec(head);
-                    if (!am2) return false;
+                    const v2 = attrVal(head, attr);
+                    if (!v2) return false;
                     const nm = new RegExp('(?<![\\w-])' + esc(val) + '(?![\\w-])');
-                    return nm.test(am2[2]);
+                    return nm.test(v2);
                 });
                 let nx = filtered;
                 if (pseudoLt != null) nx = nx.slice(0, pseudoLt);
