@@ -1,9 +1,21 @@
 [
  {
+  "url": "http://5sing.kugou.com",
+  "name": "五丁音乐（优+）",
+  "reason": "stable-dead",
+  "since": 1798190645413
+ },
+ {
   "url": "http://7778877.com/",
   "name": "第一版主网",
   "reason": "stable-dead",
   "since": 1793165839985
+ },
+ {
+  "url": "http://android.jjwxc.net#",
+  "name": "晋江古代",
+  "reason": "stable-dead",
+  "since": 1798190645413
  },
  {
   "url": "http://api.anwaben.com",
@@ -48,10 +60,22 @@
   "since": 1793454914973
  },
  {
+  "url": "http://appi.kuwo.cn#",
+  "name": "酷我小说",
+  "reason": "stable-dead",
+  "since": 1798190645413
+ },
+ {
   "url": "http://cread.com#",
   "name": "中文万维",
   "reason": "stable-dead",
   "since": 1793165839985
+ },
+ {
+  "url": "http://h5.lc1001.com/",
+  "name": "连城读书",
+  "reason": "stable-dead",
+  "since": 1798190645413
  },
  {
   "url": "http://hao8.net/",
@@ -70,6 +94,12 @@
   "name": "303文学",
   "reason": "stable-dead",
   "since": 1793165839985
+ },
+ {
+  "url": "http://m.9191net.com/",
+  "name": "久久小说",
+  "reason": "stable-dead",
+  "since": 1798190645413
  },
  {
   "url": "http://m.biwenzhai.com#🎃",
@@ -684,6 +714,12 @@
   "since": 1793165839985
  },
  {
+  "url": "http://wx.voxpie.com",
+  "name": "面包聆听🎧",
+  "reason": "stable-dead",
+  "since": 1798190645413
+ },
+ {
   "url": "https://111bz.cc",
   "name": "第一版主111",
   "reason": "stable-dead",
@@ -724,6 +760,12 @@
   "name": "🎃红薯阅读🎃",
   "reason": "stable-dead",
   "since": 1793165839985
+ },
+ {
+  "url": "https://api.midureader.com/##@遇知",
+  "name": "🌙 米读小说",
+  "reason": "stable-dead",
+  "since": 1798190645413
  },
  {
   "url": "https://bbs.yamibo.com",
@@ -1776,6 +1818,12 @@
   "since": 1793165839985
  },
  {
+  "url": "https://www.shumilou.co",
+  "name": "书迷楼",
+  "reason": "stable-dead",
+  "since": 1798190645413
+ },
+ {
   "url": "https://www.soshuw.net#🎃",
   "name": "搜书网",
   "reason": "stable-dead",
@@ -1954,6 +2002,12 @@
   "name": "🌸夜伴书屋",
   "reason": "stable-dead",
   "since": 1796154091254
+ },
+ {
+  "url": "https://www.yizhiqc.com/",
+  "name": "一纸倾城",
+  "reason": "stable-dead",
+  "since": 1798190645413
  },
  {
   "url": "https://www.ysfwxc.com/",

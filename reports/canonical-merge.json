@@ -1,5 +1,5 @@
 {
- "generatedAt": 1795924698841,
+ "generatedAt": 1798190594296,
  "rules": {
   "rootMultislash": "collapse-root-only",
   "nonRootDoubleSlash": "keep-and-report",
@@ -14,17 +14,17 @@
  "normalized": [],
  "merged": [
   {
-   "canonicalUrl": "https://soshuw.net#🎃",
+   "canonicalUrl": "http://fbook.net/",
    "basis": "lastUpdateTime",
    "kept": {
-    "name": "搜书网",
-    "origUrl": "https://soshuw.net#🎃",
-    "healthKey": "https://soshuw.net"
+    "name": "书盟小说",
+    "origUrl": "http://fbook.net/",
+    "healthKey": "http://fbook.net"
    },
    "dropped": {
-    "name": "搜书网",
-    "origUrl": "https://soshuw.net#🎃",
-    "healthKey": "https://soshuw.net"
+    "name": "书盟小说",
+    "origUrl": "http://fbook.net/",
+    "healthKey": "http://fbook.net"
    },
    "healthKeyMoved": false
   }
@@ -81,34 +81,10 @@
   },
   {
    "type": "www-or-host-variant-kept",
-   "host": "wenku8.cc",
-   "urls": [
-    "https://www.wenku8.cc/index.php",
-    "https://www.wenku8.cc"
-   ]
-  },
-  {
-   "type": "www-or-host-variant-kept",
-   "host": "m.shuhaige.net",
-   "urls": [
-    "http://m.shuhaige.net#",
-    "https://m.shuhaige.net"
-   ]
-  },
-  {
-   "type": "www-or-host-variant-kept",
    "host": "jjwxc.net",
    "urls": [
     "https://www.jjwxc.net#🎃",
     "http://www.jjwxc.net"
-   ]
-  },
-  {
-   "type": "www-or-host-variant-kept",
-   "host": "20xs.org",
-   "urls": [
-    "https://20xs.org/",
-    "https://www.20xs.org/"
    ]
   },
   {
@@ -129,22 +105,6 @@
   },
   {
    "type": "www-or-host-variant-kept",
-   "host": "38xs.com",
-   "urls": [
-    "https://38xs.com#🎃",
-    "https://www.38xs.com#"
-   ]
-  },
-  {
-   "type": "www-or-host-variant-kept",
-   "host": "zjsw.org",
-   "urls": [
-    "https://zjsw.org#🎃",
-    "https://www.zjsw.org"
-   ]
-  },
-  {
-   "type": "www-or-host-variant-kept",
    "host": "finalbooks.work",
    "urls": [
     "https://finalbooks.work",
@@ -157,6 +117,14 @@
    "urls": [
     "https://ttshu8.net",
     "https://www.ttshu8.net"
+   ]
+  },
+  {
+   "type": "www-or-host-variant-kept",
+   "host": "wenku8.cc",
+   "urls": [
+    "https://www.wenku8.cc",
+    "https://www.wenku8.cc/index.php"
    ]
   },
   {
@@ -193,14 +161,6 @@
   },
   {
    "type": "www-or-host-variant-kept",
-   "host": "fbook.net",
-   "urls": [
-    "http://www.fbook.net/",
-    "http://fbook.net/"
-   ]
-  },
-  {
-   "type": "www-or-host-variant-kept",
    "host": "m.biqugse.com",
    "urls": [
     "http://www.m.biqugse.com/",
@@ -217,6 +177,47 @@
   },
   {
    "type": "www-or-host-variant-kept",
+   "host": "m.shuhaige.net",
+   "urls": [
+    "http://m.shuhaige.net#",
+    "https://m.shuhaige.net"
+   ]
+  },
+  {
+   "type": "www-or-host-variant-kept",
+   "host": "20xs.org",
+   "urls": [
+    "https://20xs.org/",
+    "https://www.20xs.org/"
+   ]
+  },
+  {
+   "type": "www-or-host-variant-kept",
+   "host": "38xs.com",
+   "urls": [
+    "https://38xs.com#🎃",
+    "https://www.38xs.com#"
+   ]
+  },
+  {
+   "type": "www-or-host-variant-kept",
+   "host": "zjsw.org",
+   "urls": [
+    "https://zjsw.org#🎃",
+    "https://www.zjsw.org"
+   ]
+  },
+  {
+   "type": "www-or-host-variant-kept",
+   "host": "novel.tingroom.com",
+   "urls": [
+    "http://novel.tingroom.com/wap/index.php",
+    "http://novel.tingroom.com/wap",
+    "http://novel.tingroom.com"
+   ]
+  },
+  {
+   "type": "www-or-host-variant-kept",
    "host": "mengbige.com",
    "urls": [
     "https://www.mengbige.com",
@@ -225,10 +226,10 @@
   },
   {
    "type": "www-or-host-variant-kept",
-   "host": "syosetu.com",
+   "host": "reader.browser.miui.com",
    "urls": [
-    "http://syosetu.com",
-    "https://syosetu.com/"
+    "https://reader.browser.miui.com/v2",
+    "https://reader.browser.miui.com"
    ]
   }
  ]

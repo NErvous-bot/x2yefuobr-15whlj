@@ -1,52 +1,35 @@
 {
- "generatedAt": 1797931207180,
- "runAt": "2026-12-22T09:20:07.180Z",
+ "generatedAt": 1798190645362,
+ "runAt": "2026-12-25T09:24:05.362Z",
  "oldRef": "HEAD",
- "baselineSha": "69d4d12b2e6ff34941835cc1089dbd07d6dee9da",
- "tier1": [
+ "baselineSha": "9bc993216549014da5e870e738649dffb20f2577",
+ "tier1": [],
+ "tier2": [],
+ "resolved": [
   {
    "name": "🎃顶点小说🎃#8",
    "url": "https://www.dingdian888.com#🎃",
-   "traits": [
-    "POST"
-   ],
-   "oldNote": "三关全过",
-   "newNote": "搜索无结果",
-   "attempts": [
-    {
-     "pass": false,
-     "kind": "fail",
-     "stage": "SEARCH_EMPTY",
-     "reason": "搜索无结果"
-    },
-    {
-     "pass": false,
-     "kind": "fail",
-     "stage": "SEARCH_EMPTY",
-     "reason": "搜索无结果"
-    },
-    {
-     "pass": false,
-     "kind": "fail",
-     "stage": "SEARCH_EMPTY",
-     "reason": "搜索无结果"
-    },
-    {
-     "pass": true,
-     "kind": "pass",
-     "stage": "PASS",
-     "reason": "三关全过"
-    },
-    {
-     "pass": false,
-     "kind": "fail",
-     "stage": "SEARCH_EMPTY",
-     "reason": "搜索无结果"
-    }
-   ],
-   "verdict": "SUSPECT"
+   "tier": 1,
+   "prevVerdict": "SUSPECT",
+   "state": "RECOVERED",
+   "evidence": {
+    "health": 100,
+    "search": true,
+    "toc": true,
+    "content": true,
+    "chapters": 300,
+    "contentLen": 1343,
+    "note": "三关全过",
+    "flapping": true,
+    "recent": [
+     "pass",
+     "fail",
+     "pass",
+     "fail",
+     "pass"
+    ],
+    "checkedAt": 1798189883108
+   }
   }
- ],
- "tier2": [],
- "resolved": []
+ ]
 }

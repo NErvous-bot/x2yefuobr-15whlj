@@ -1,30 +1,47 @@
 {
- "generatedAt": 1797931207242,
- "totalBefore": 660,
- "totalAfter": 657,
+ "generatedAt": 1798190645413,
+ "totalBefore": 659,
+ "totalAfter": 650,
  "newThisRound": [
   {
-   "url": "https://www.po18.asia",
-   "name": "PO18文学#4"
+   "url": "https://www.shumilou.co",
+   "name": "书迷楼"
   },
   {
-   "url": "https://www.sansanyanqing.com",
-   "name": "三三言情"
+   "url": "http://wx.voxpie.com",
+   "name": "面包聆听🎧"
   },
   {
-   "url": "http://www.azycjd.com#yc1101",
-   "name": "安之原创"
-  }
- ],
- "releasedThisRound": [
+   "url": "http://5sing.kugou.com",
+   "name": "五丁音乐（优+）"
+  },
   {
-   "url": "http://m.91banzhu.store/book/index.html",
-   "name": "91版主",
-   "reason": "stable-dead",
-   "since": 1793165839985
+   "url": "http://appi.kuwo.cn#",
+   "name": "酷我小说"
+  },
+  {
+   "url": "https://api.midureader.com/##@遇知",
+   "name": "🌙 米读小说"
+  },
+  {
+   "url": "http://android.jjwxc.net#",
+   "name": "晋江古代"
+  },
+  {
+   "url": "https://www.yizhiqc.com/",
+   "name": "一纸倾城"
+  },
+  {
+   "url": "http://m.9191net.com/",
+   "name": "久久小说"
+  },
+  {
+   "url": "http://h5.lc1001.com/",
+   "name": "连城读书"
   }
  ],
- "quarantineSize": 345,
- "stripped": 3,
+ "releasedThisRound": [],
+ "quarantineSize": 354,
+ "stripped": 9,
  "changed": true
 }

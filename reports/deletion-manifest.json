@@ -1,8 +1,8 @@
 {
- "https://newsmiss.lofter.com": {
-  "name": "乐乎文章（优）",
+ "https://www.yuexia.net": {
+  "name": "月下独酌",
   "reason": "probe-dead",
-  "evidence": "domain dead: https://newsmiss.lofter.com"
+  "evidence": "domain dead: https://www.yuexia.net"
  },
  "http://m.yuzhaiwu520.org": {
   "name": "🚬 御宅屋③",
@@ -34,11 +34,6 @@
   "reason": "aging-failed",
   "evidence": "搜索无结果"
  },
- "https://www.soshuw.net": {
-  "name": "搜书网",
-  "reason": "aging-failed",
-  "evidence": "搜索接口404"
- },
  "http://app.jjwxc.org": {
   "name": "晋江文学城",
   "reason": "aging-failed",
@@ -48,11 +43,6 @@
   "name": "汉化吧网",
   "reason": "aging-failed",
   "evidence": "搜索无结果"
- },
- "https://yunqi.qq.com": {
-  "name": "云起书院",
-  "reason": "aging-failed",
-  "evidence": "正文不足200字（实得97）；另换 2 本仍失败"
  },
  "http://m.tanzhekan7.com": {
   "name": "躺着看小说",
@@ -74,11 +64,6 @@
   "reason": "aging-failed",
   "evidence": "搜索无结果"
  },
- "https://wapk.gb8796.com": {
-  "name": "文窗小说",
-  "reason": "aging-failed",
-  "evidence": "搜索接口404"
- },
  "http://m.ubuxs.com": {
   "name": "优步小说网",
   "reason": "aging-failed",
@@ -99,11 +84,6 @@
   "reason": "aging-failed",
   "evidence": "搜索接口404"
  },
- "http://www.txtdown.cc": {
-  "name": "下书网",
-  "reason": "aging-failed",
-  "evidence": "搜索无结果"
- },
  "http://www.utexs.com": {
   "name": "优特",
   "reason": "aging-failed",
@@ -118,6 +98,11 @@
   "name": "第一版主111",
   "reason": "aging-failed",
   "evidence": "正文不足200字（实得45）；另换 2 本仍失败"
+ },
+ "https://www.biquwu.cc": {
+  "name": "笔趣阁",
+  "reason": "aging-failed",
+  "evidence": "搜索接口404"
  },
  "http://www.qkzw.cc": {
   "name": "奇快中文",
@@ -134,18 +119,18 @@
   "reason": "aging-failed",
   "evidence": "搜索无结果"
  },
- "https://www.bookb.net": {
-  "name": "顶点小说",
+ "https://www.999zw.net": {
+  "name": "三九中文",
   "reason": "aging-failed",
   "evidence": "搜索无结果"
+ },
+ "http://www.xiaoshuo588.com": {
+  "name": "小说屋",
+  "reason": "aging-failed",
+  "evidence": "搜索接口404"
  },
  "http://www.duanqiufeng.com": {
   "name": "断秋风",
-  "reason": "aging-failed",
-  "evidence": "搜索无结果"
- },
- "https://www.tmwk9.com": {
-  "name": "🔥 甜梦文库①",
   "reason": "aging-failed",
   "evidence": "搜索无结果"
  },
@@ -208,5 +193,10 @@
   "name": "好吧小说",
   "reason": "aging-failed",
   "evidence": "搜索无结果"
+ },
+ "http://fbook.net": {
+  "name": "书盟小说",
+  "reason": "canon-merged",
+  "evidence": "merged into http://fbook.net/ basis=lastUpdateTime"
  }
 }
