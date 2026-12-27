@@ -1,7 +1,7 @@
 {
-  "runAt": "2026-12-20T09:55:27.747Z",
+  "runAt": "2026-12-27T10:57:28.613Z",
   "upstreamCandidates": 45,
-  "filteredCandidates": 15,
+  "filteredCandidates": 17,
   "phaseAFallback": [
     "斗罗大陆",
     "凡人修仙传",
@@ -13,15 +13,28 @@
     "诡秘之主"
   ],
   "phaseA": {
-    "candidates": 15,
-    "survivors": 0
+    "candidates": 17,
+    "survivors": 2
   },
   "phaseB": {
-    "survivors": 0,
-    "passed": 0,
+    "survivors": 2,
+    "passed": 2,
     "failed": 0
   },
-  "passed": [],
+  "passed": [
+    {
+      "name": "酷我小说",
+      "url": "http://appi.kuwo.cn",
+      "chapters": 712,
+      "textLen": 2670
+    },
+    {
+      "name": "酷我小说",
+      "url": "http://appi.kuwo.cn",
+      "chapters": 712,
+      "textLen": 2670
+    }
+  ],
   "failed": [],
-  "note": "没有新源通过三重验收（纯审计：不修改任何成品，无成品发布动作）"
+  "note": "三重验收通过 2 个活源，仅记录于本报告；按单一发布入口原则不修改任何成品，入库统一走 update.yml（filter 扩容闸门→health→score→fuse→签名）。"
 }
