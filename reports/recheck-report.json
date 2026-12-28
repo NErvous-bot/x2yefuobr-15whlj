@@ -1,35 +1,54 @@
 {
- "generatedAt": 1798190645362,
- "runAt": "2026-12-25T09:24:05.362Z",
+ "generatedAt": 1798452617492,
+ "runAt": "2026-12-28T10:10:17.492Z",
  "oldRef": "HEAD",
- "baselineSha": "9bc993216549014da5e870e738649dffb20f2577",
- "tier1": [],
- "tier2": [],
- "resolved": [
+ "baselineSha": "243f5b7e34279ef13544a725a392b104b9278622",
+ "tier1": [
   {
-   "name": "🎃顶点小说🎃#8",
-   "url": "https://www.dingdian888.com#🎃",
-   "tier": 1,
-   "prevVerdict": "SUSPECT",
-   "state": "RECOVERED",
-   "evidence": {
-    "health": 100,
-    "search": true,
-    "toc": true,
-    "content": true,
-    "chapters": 300,
-    "contentLen": 1343,
-    "note": "三关全过",
-    "flapping": true,
-    "recent": [
-     "pass",
-     "fail",
-     "pass",
-     "fail",
-     "pass"
-    ],
-    "checkedAt": 1798189883108
-   }
+   "name": "🔞📖龙腾小说城",
+   "url": "https://m.longtengxiaoshuo.org",
+   "traits": [
+    "POST",
+    "GBK",
+    "js规则"
+   ],
+   "oldNote": "三关全过",
+   "newNote": "搜索无结果",
+   "attempts": [
+    {
+     "pass": false,
+     "kind": "fail",
+     "stage": "SEARCH_EMPTY",
+     "reason": "搜索无结果"
+    },
+    {
+     "pass": false,
+     "kind": "fail",
+     "stage": "SEARCH_EMPTY",
+     "reason": "搜索无结果"
+    },
+    {
+     "pass": false,
+     "kind": "fail",
+     "stage": "SEARCH_EMPTY",
+     "reason": "搜索无结果"
+    },
+    {
+     "pass": false,
+     "kind": "fail",
+     "stage": "SEARCH_EMPTY",
+     "reason": "搜索无结果"
+    },
+    {
+     "pass": false,
+     "kind": "fail",
+     "stage": "SEARCH_EMPTY",
+     "reason": "搜索无结果"
+    }
+   ],
+   "verdict": "REAL_DEATH_CANDIDATE"
   }
- ]
+ ],
+ "tier2": [],
+ "resolved": []
 }

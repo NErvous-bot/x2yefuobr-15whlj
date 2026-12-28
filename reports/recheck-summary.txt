@@ -2,23 +2,23 @@
 旧报告 HEAD vs 新报告（只读复查，未修改任何书源）
 
 ━━ 迁移矩阵 ━━
-  142  available->available
-    8  available->untestable
-    1  broken->available
-    8  broken->broken
-    3  broken->removed
-   12  untestable->available
-    1  untestable->broken
-  484  untestable->untestable
-新增源 0
+  141  available->available
+    1  available->broken
+   13  available->untestable
+    9  broken->removed
+    6  untestable->available
+    4  untestable->broken
+  482  untestable->untestable
+新增源 2
 
-━━ 一级复查：旧可用 → 确认坏 0 ━━
+━━ 一级复查：旧可用 → 确认坏 1 ━━
+  REAL_DEATH_CANDIDATE 1
+  [REAL_DEATH_CANDIDATE 0/5] 🔞📖龙腾小说城 | 阶段: SEARCH_EMPTY,SEARCH_EMPTY,SEARCH_EMPTY,SEARCH_EMPTY,SEARCH_EMPTY | 特征: POST+GBK+js规则
 
 ━━ 二级复查：旧BL不可测 → 确认坏 0（保险丝模式：跳过实测） ━━
 
-━━ 往轮候选终态 1（基线 9bc9932） ━━
-  [RECOVERED] (T1 原SUSPECT) 🎃顶点小说🎃#8 h=100 [三关全过] recent=pass/fail/pass/fail/pass flap=true
+━━ 往轮候选终态 0（基线 243f5b7） ━━
 
 ━━ 保险丝判定 ━━
-PASS：旧可用 → 确认坏 = 0
+BLOCKED：存在 1 个旧可用→稳定死亡，须人工定位 aging-test.js 或确认站点真死
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

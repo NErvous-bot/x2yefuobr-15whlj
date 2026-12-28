@@ -1,12 +1,10 @@
 {
- "generatedAt": 1798189883108,
- "product": 659,
- "covered": 656,
- "coverageRatio": 0.9954,
+ "generatedAt": 1798451936870,
+ "product": 650,
+ "covered": 649,
+ "coverageRatio": 0.9985,
  "uncovered": [
-  "https://wapk.gb8796.com",
-  "https://newsmiss.lofter.com",
-  "http://m.91banzhu.store/book/index.html"
+  "https://www.yuexia.net"
  ],
  "orphan": [],
  "droppedRows": 1,
