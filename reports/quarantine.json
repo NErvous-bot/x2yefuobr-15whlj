@@ -1,47 +1,31 @@
 {
- "generatedAt": 1798190645413,
- "totalBefore": 659,
- "totalAfter": 650,
+ "generatedAt": 1798710471127,
+ "totalBefore": 652,
+ "totalAfter": 647,
  "newThisRound": [
   {
-   "url": "https://www.shumilou.co",
-   "name": "书迷楼"
+   "url": "https://www.yikm.net/",
+   "name": "霸王街机"
   },
   {
-   "url": "http://wx.voxpie.com",
-   "name": "面包聆听🎧"
+   "url": "http://m.jmshuwu.net",
+   "name": "海棠书屋2"
   },
   {
-   "url": "http://5sing.kugou.com",
-   "name": "五丁音乐（优+）"
+   "url": "http://fbook.net/",
+   "name": "书盟小说"
   },
   {
-   "url": "http://appi.kuwo.cn#",
-   "name": "酷我小说"
+   "url": "http://www.87shuwu.cc",
+   "name": "霸气书屋"
   },
   {
-   "url": "https://api.midureader.com/##@遇知",
-   "name": "🌙 米读小说"
-  },
-  {
-   "url": "http://android.jjwxc.net#",
-   "name": "晋江古代"
-  },
-  {
-   "url": "https://www.yizhiqc.com/",
-   "name": "一纸倾城"
-  },
-  {
-   "url": "http://m.9191net.com/",
-   "name": "久久小说"
-  },
-  {
-   "url": "http://h5.lc1001.com/",
-   "name": "连城读书"
+   "url": "https://wapk.gb8796.com#🎃",
+   "name": "文窗小说"
   }
  ],
  "releasedThisRound": [],
- "quarantineSize": 354,
- "stripped": 9,
+ "quarantineSize": 359,
+ "stripped": 5,
  "changed": true
 }

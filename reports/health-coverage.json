@@ -1,12 +1,13 @@
 {
- "generatedAt": 1798451936870,
- "product": 650,
- "covered": 649,
- "coverageRatio": 0.9985,
+ "generatedAt": 1798709790608,
+ "product": 652,
+ "covered": 650,
+ "coverageRatio": 0.9969,
  "uncovered": [
+  "https://soshuw.net",
   "https://www.yuexia.net"
  ],
  "orphan": [],
- "droppedRows": 1,
+ "droppedRows": 0,
  "note": "eval 在 filter 之前运行；uncovered 为本轮 filter 新并入、尚未测过的源。下一轮会被正常覆盖。"
 }

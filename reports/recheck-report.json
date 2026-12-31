@@ -1,54 +1,35 @@
 {
- "generatedAt": 1798452617492,
- "runAt": "2026-12-28T10:10:17.492Z",
+ "generatedAt": 1798710471073,
+ "runAt": "2026-12-31T09:47:51.073Z",
  "oldRef": "HEAD",
- "baselineSha": "243f5b7e34279ef13544a725a392b104b9278622",
- "tier1": [
+ "baselineSha": "777938b559906d0aad0b890c8be951bb4b36b8c3",
+ "tier1": [],
+ "tier2": [],
+ "resolved": [
   {
    "name": "🔞📖龙腾小说城",
    "url": "https://m.longtengxiaoshuo.org",
-   "traits": [
-    "POST",
-    "GBK",
-    "js规则"
-   ],
-   "oldNote": "三关全过",
-   "newNote": "搜索无结果",
-   "attempts": [
-    {
-     "pass": false,
-     "kind": "fail",
-     "stage": "SEARCH_EMPTY",
-     "reason": "搜索无结果"
-    },
-    {
-     "pass": false,
-     "kind": "fail",
-     "stage": "SEARCH_EMPTY",
-     "reason": "搜索无结果"
-    },
-    {
-     "pass": false,
-     "kind": "fail",
-     "stage": "SEARCH_EMPTY",
-     "reason": "搜索无结果"
-    },
-    {
-     "pass": false,
-     "kind": "fail",
-     "stage": "SEARCH_EMPTY",
-     "reason": "搜索无结果"
-    },
-    {
-     "pass": false,
-     "kind": "fail",
-     "stage": "SEARCH_EMPTY",
-     "reason": "搜索无结果"
-    }
-   ],
-   "verdict": "REAL_DEATH_CANDIDATE"
+   "tier": 1,
+   "prevVerdict": "REAL_DEATH_CANDIDATE",
+   "state": "RECOVERED",
+   "evidence": {
+    "health": 97,
+    "search": true,
+    "toc": true,
+    "content": true,
+    "chapters": 1,
+    "contentLen": 1635,
+    "note": "三关全过",
+    "flapping": true,
+    "recent": [
+     "pass",
+     "pass",
+     "pass",
+     "fail",
+     "pass"
+    ],
+    "checkedAt": 1798709790608
+   }
   }
- ],
- "tier2": [],
- "resolved": []
+ ]
 }
