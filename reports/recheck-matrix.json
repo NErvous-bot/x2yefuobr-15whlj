@@ -1,15 +1,15 @@
 {
- "generatedAt": 1798710471073,
+ "generatedAt": 1798798118325,
  "oldRef": "HEAD",
  "matrix": {
-  "broken->broken": 4,
-  "available->available": 140,
-  "untestable->untestable": 481,
-  "available->untestable": 8,
-  "untestable->available": 11,
-  "untestable->broken": 3,
-  "broken->available": 1,
-  "broken->untestable": 1
+  "untestable->removed": 2,
+  "available->available": 138,
+  "untestable->untestable": 482,
+  "available->broken": 1,
+  "untestable->available": 7,
+  "available->untestable": 13,
+  "broken->broken": 2,
+  "broken->removed": 5
  },
  "addedSources": 1
 }

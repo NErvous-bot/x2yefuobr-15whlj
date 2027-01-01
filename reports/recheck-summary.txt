@@ -2,23 +2,24 @@
 旧报告 HEAD vs 新报告（只读复查，未修改任何书源）
 
 ━━ 迁移矩阵 ━━
-  140  available->available
-    8  available->untestable
-    1  broken->available
-    4  broken->broken
-    1  broken->untestable
-   11  untestable->available
-    3  untestable->broken
-  481  untestable->untestable
+  138  available->available
+    1  available->broken
+   13  available->untestable
+    2  broken->broken
+    5  broken->removed
+    7  untestable->available
+    2  untestable->removed
+  482  untestable->untestable
 新增源 1
 
-━━ 一级复查：旧可用 → 确认坏 0 ━━
+━━ 一级复查：旧可用 → 确认坏 1 ━━
+  REAL_DEATH_CANDIDATE 1
+  [REAL_DEATH_CANDIDATE 0/5] 色友小说 | 阶段: HTTP_404,HTTP_404,HTTP_404,HTTP_404,HTTP_404
 
-━━ 二级复查：旧BL不可测 → 确认坏 1（保险丝模式：跳过实测） ━━
+━━ 二级复查：旧BL不可测 → 确认坏 0（保险丝模式：跳过实测） ━━
 
-━━ 往轮候选终态 1（基线 777938b） ━━
-  [RECOVERED] (T1 原REAL_DEATH_CANDIDATE) 🔞📖龙腾小说城 h=97 [三关全过] recent=pass/pass/pass/fail/pass flap=true
+━━ 往轮候选终态 0（基线 1dfc13e） ━━
 
 ━━ 保险丝判定 ━━
-PASS：旧可用 → 确认坏 = 0
+BLOCKED：存在 1 个旧可用→稳定死亡，须人工定位 aging-test.js 或确认站点真死
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

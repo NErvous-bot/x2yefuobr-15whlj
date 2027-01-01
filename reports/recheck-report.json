@@ -1,35 +1,50 @@
 {
- "generatedAt": 1798710471073,
- "runAt": "2026-12-31T09:47:51.073Z",
+ "generatedAt": 1798798118325,
+ "runAt": "2027-01-01T10:08:38.325Z",
  "oldRef": "HEAD",
- "baselineSha": "777938b559906d0aad0b890c8be951bb4b36b8c3",
- "tier1": [],
- "tier2": [],
- "resolved": [
+ "baselineSha": "1dfc13e16e692e0f00fac2d10248f5f6cd2117db",
+ "tier1": [
   {
-   "name": "🔞📖龙腾小说城",
-   "url": "https://m.longtengxiaoshuo.org",
-   "tier": 1,
-   "prevVerdict": "REAL_DEATH_CANDIDATE",
-   "state": "RECOVERED",
-   "evidence": {
-    "health": 97,
-    "search": true,
-    "toc": true,
-    "content": true,
-    "chapters": 1,
-    "contentLen": 1635,
-    "note": "三关全过",
-    "flapping": true,
-    "recent": [
-     "pass",
-     "pass",
-     "pass",
-     "fail",
-     "pass"
-    ],
-    "checkedAt": 1798709790608
-   }
+   "name": "色友小说",
+   "url": "https://seyouxiaoshuo.com",
+   "traits": [],
+   "oldNote": "三关全过",
+   "newNote": "搜索接口404",
+   "attempts": [
+    {
+     "pass": false,
+     "kind": "fail",
+     "stage": "HTTP_404",
+     "reason": "搜索接口404"
+    },
+    {
+     "pass": false,
+     "kind": "fail",
+     "stage": "HTTP_404",
+     "reason": "搜索接口404"
+    },
+    {
+     "pass": false,
+     "kind": "fail",
+     "stage": "HTTP_404",
+     "reason": "搜索接口404"
+    },
+    {
+     "pass": false,
+     "kind": "fail",
+     "stage": "HTTP_404",
+     "reason": "搜索接口404"
+    },
+    {
+     "pass": false,
+     "kind": "fail",
+     "stage": "HTTP_404",
+     "reason": "搜索接口404"
+    }
+   ],
+   "verdict": "REAL_DEATH_CANDIDATE"
   }
- ]
+ ],
+ "tier2": [],
+ "resolved": []
 }
